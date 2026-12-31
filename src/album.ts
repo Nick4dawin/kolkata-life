@@ -1,3 +1,4 @@
+import { later } from './clock';
 import type { createScene } from './scene';
 import { LAST, NOTES } from './notes';
 /** The photo album: the game photographs itself at the good moments. Nothing leaves the browser it was played in. */
@@ -22,7 +23,7 @@ export class Album {
     const src = S.renderer.domElement, n = Math.min(src.width, src.height), cv = document.createElement('canvas'); cv.width = cv.height = 440; const g = cv.getContext('2d')!; g.imageSmoothingQuality = 'high'; g.drawImage(src, (src.width - n) / 2, (src.height - n) / 2, n, n, 0, 0, 440, 440); this.pics[a.id] = cv.toDataURL('image/jpeg', .84); this.save();
     [fx.fade.value, fx.impact.value, fx.speed.value] = was; c.fov = was[3]; c.position.copy(p); c.quaternion.copy(q); c.updateProjectionMatrix(); S.render(t); this.queue.push({ src: this.pics[a.id], cap: PHOTOS.find(x => x.id === a.id)!.cap }); this.next();
   }
-  private next() { if (this.showing || !this.queue.length) return; this.showing = true; const q = this.queue.shift()!; this.onSnap(); const e = el('snap', this.root, `<img alt=""><p></p>`); e.querySelector('img')!.src = q.src; e.querySelector('p')!.textContent = q.cap; setTimeout(() => { e.remove(); this.showing = false; this.next(); }, 4200); }
+  private next() { if (this.showing || !this.queue.length) return; this.showing = true; const q = this.queue.shift()!; this.onSnap(); const e = el('snap', this.root, `<img alt=""><p></p>`); e.querySelector('img')!.src = q.src; e.querySelector('p')!.textContent = q.cap; later(() => { e.remove(); this.showing = false; this.next(); }, 4200); }
   // ---- hidden notes ----
   has(id: string) { return this.notes.includes(id); }
   /** Unfold a note. Resolves when it is folded away again. */
