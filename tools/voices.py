@@ -125,14 +125,14 @@ if __name__=='__main__':
     setup(); os.makedirs('public/voices',exist_ok=True); os.makedirs('private/my-voice',exist_ok=True); os.makedirs('private/voice-tmp',exist_ok=True); lines=json.load(open('private/voice-lines.json',encoding='utf8')); S=script(); idx='public/voices/index.json'; old=json.load(open(idx)) if os.path.exists(idx) else {}; again=set(filter(None,arg('--who').split(','))); keys=set(filter(None,arg('--keys').split(','))); al='--all' in sys.argv; new={}; todo=[]
     for l in lines:
         k=l['key']; dst=f'public/voices/{k}.mp3'; o=own(k)
-        if o: subprocess.run([FF,'-y','-v','error','-i',o,'-ac','1','-ar','24000',f'private/voice-tmp/{k}.wav'],check=True); a,_=sf.read(f'private/voice-tmp/{k}.wav',dtype='float32'); a=level(trim(a)); sf.write(f'private/voice-tmp/{k}.wav',a,24000); subprocess.run([FF,'-y','-v','error','-i',f'private/voice-tmp/{k}.wav','-b:a','40k',dst],check=True); os.remove(f'private/voice-tmp/{k}.wav'); new[k]=int(len(a)/24)
+        if o: subprocess.run([FF,'-y','-v','error','-i',o,'-ac','1','-ar','24000',f'private/voice-tmp/{k}.wav'],check=True); a,_=sf.read(f'private/voice-tmp/{k}.wav',dtype='float32'); a=level(tight(trim(a),.36)); sf.write(f'private/voice-tmp/{k}.wav',a,24000); subprocess.run([FF,'-y','-v','error','-i',f'private/voice-tmp/{k}.wav','-b:a','40k',dst],check=True); os.remove(f'private/voice-tmp/{k}.wav'); new[k]=int(len(a)/24)
         elif k in old and os.path.exists(dst) and not al and l['who'] not in again and k not in keys: new[k]=old[k]
         else: todo.append(l)
     srv=None
     if todo:
         o=ort.SessionOptions(); o.intra_op_num_threads=2; DEC=ort.InferenceSession(M+'/snac-decoder.onnx',o,providers=['CPUExecutionProvider']); ears()
         if not up():
-            exe=glob.glob(f'{M}/llama/llama-server*')[0]; gpu=re.findall(r'^\s+(\w+): ',subprocess.run([exe,'--list-devices'],capture_output=True,text=True).stdout,re.M); srv=subprocess.Popen([exe,*(['--device',gpu[0]] if gpu else []),'-m',M+'/svara-Q6_K.gguf','-ngl','99','-c','19200','-np','16','--load-mode','none','-bs','--host','127.0.0.1','--port',str(PORT),'--no-webui'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+            exe=os.path.abspath(next(f for f in glob.glob(f'{M}/llama/llama-server*') if os.path.splitext(f)[1] in ('','.exe'))); gpu=re.findall(r'^\s+(\w+): ',subprocess.run([exe,'--list-devices'],capture_output=True,text=True).stdout,re.M); srv=subprocess.Popen([exe,*(['--device',gpu[0]] if gpu else []),'-m',M+'/svara-Q6_K.gguf','-ngl','99','-c','19200','-np','16','--load-mode','none','-bs','--host','127.0.0.1','--port',str(PORT),'--no-webui'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
             for _ in range(120):
                 if up(): break
                 time.sleep(1)

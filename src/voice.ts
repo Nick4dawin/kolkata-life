@@ -11,5 +11,7 @@ export class Voices {
     const k = voiceKey(who, t), d = this.list[k]; if (!d || !c || this.off) { if (ch === 'talk') this.hush(c, ch); return 0; } this.hush(c, ch); const id = this.turn[ch] = (this.turn[ch] ?? 0) + 1, sec = d / 1000 / rate; if (vol > .5) this.busyUntil = Math.max(this.busyUntil, c.currentTime + sec);
     void this.get(c, k).then(b => { if (!b || this.turn[ch] !== id) return; const s = c.createBufferSource(), g = c.createGain(); s.buffer = b; s.playbackRate.value = rate; g.gain.value = vol; s.connect(g).connect(out); s.start(); const n = { s, g, ch }; this.now.push(n); s.onended = () => { this.now = this.now.filter(q => q !== n); }; }); return sec;
   }
+  /** True when this line has been recorded and voices are on. */
+  has(who: string, t: string) { return !this.off && !!this.list[voiceKey(who, t)]; }
   hush(c: AudioContext | null, ch: string) { this.turn[ch] = (this.turn[ch] ?? 0) + 1; if (!c) return; for (const n of this.now) if (n.ch === ch) { n.g.gain.setTargetAtTime(0, c.currentTime, .02); try { n.s.stop(c.currentTime + .1); } catch { /* already over */ } } if (ch === 'talk') this.busyUntil = c.currentTime; }
 }
