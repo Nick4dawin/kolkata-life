@@ -17,6 +17,12 @@ Push to `main`. GitHub Actions checks the types, builds the game and publishes i
 
 ## Voices
 
-The spoken lines are sound files in `public/voices`, made offline from the text in `src`. After changing any dialogue, run `npm run voices` and push the new files along with the text. The setup is described at the top of `tools/voices.mjs`. A line with no recording still works; it plays a short blip instead.
+The spoken lines are sound files in `public/voices`, made offline from the text in `src` with [svara-TTS](https://huggingface.co/kenpath/svara-tts-v1), a voice model trained on Indian speakers. After changing any dialogue, run `npm run voices` and push the new files along with the text. Only new or changed lines are recorded.
+
+- `tools/voice-cast.json` says which speaker each character uses. After a change there, run `npm run voices -- --who raina`.
+- `tools/voice-script.txt` holds the mood of each line and, for Bengali and Hindi, how it is pronounced.
+- To use your own voice for a line, put a recording in `private/my-voice`. The file name is the line's `key` in `private/voice-lines.json`.
+
+The setup is described at the top of `tools/voices.mjs`. A line with no recording still works; it plays a short blip instead.
 
 Map data © OpenStreetMap contributors.

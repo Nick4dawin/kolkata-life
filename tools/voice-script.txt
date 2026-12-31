@@ -1,0 +1,379 @@
+# How every line is spoken. One line each:  who | mood | the line exactly as it is in the game | how to say it (optional, in Bengali or Hindi letters)
+# Moods: chat happy surprise sad anger fear disgust. A line that is missing here is spoken in the "chat" mood.
+sagnik | happy | I’m here! I’m standing right next to Mio Amore. | আই অ্যাম হিয়ার! আই অ্যাম স্ট্যান্ডিং রাইট নেক্সট টু মিও আমোরে।
+sagnik | chat | Big purple sign. You can’t miss it. | বিগ পার্পল সাইন। ইউ কান্ট মিস ইট।
+sagnik | surprise | …the one on the opposite side? | দ্য ওয়ান অন দ্য অপোজিট সাইড?
+sagnik | chat | Okay. Okay. I’m going around. Don’t move. | ওকে। ওকে। আই অ্যাম গোয়িং অ্যারাউন্ড। ডোন্ট মুভ।
+sagnik | chat | …Hi. | হাই।
+sagnik | chat | Eventually. Wait, before you get on. Come here a second. | ইভেনচুয়ালি। ওয়েট, বিফোর ইউ গেট অন। কাম হিয়ার আ সেকেন্ড।
+sagnik | happy | There. Perfect fit. | দেয়ার। পারফেক্ট ফিট।
+sagnik | chat | Yeah. I could have. | ইয়াহ। আই কুড হ্যাভ।
+sagnik | chat | Is there a rule against it? | ইজ দেয়ার আ রুল এগেইনস্ট ইট?
+sagnik | surprise | Crackpot? | ক্র্যাকপট?
+sagnik | chat | And for me… | অ্যান্ড ফর মি…
+sagnik | chat | A virgin mojito. I have self-respect. | আ ভার্জিন মোহিতো। আই হ্যাভ সেলফ রেসপেক্ট।
+sagnik | chat | They were. You’ve eaten half of them. | দে ওয়্যার। ইউ হ্যাভ ইটেন হাফ অফ দেম।
+sagnik | happy | Two cha, please. One for her, one for me. | টু চা, প্লিজ। ওয়ান ফর হার, ওয়ান ফর মি।
+sagnik | chat | Coffee and I are not on speaking terms. Cha is family. | কফি অ্যান্ড আই আর নট অন স্পিকিং টার্মস। চা ইজ ফ্যামিলি।
+sagnik | happy | …I’m going to need a second cha. | আই অ্যাম গোয়িং টু নিড আ সেকেন্ড চা।
+sagnik | chat | It feels like the middle of something. | ইট ফিলস লাইক দ্য মিডল অফ সামথিং।
+sagnik | happy | Tomorrow. | টুমরো।
+sagnik | chat | My place. It’s called Innovative. | মাই প্লেস। ইটস কলড ইনোভেটিভ।
+sagnik | chat | There’s nothing innovative about it. | দেয়ার ইজ নাথিং ইনোভেটিভ অ্যাবাউট ইট।
+sagnik | happy | That’s Kalu. He runs this building. | দ্যাটস কালু। হি রানস দিস বিল্ডিং।
+sagnik | sad | I live here. He has never once done that for me. | আই লিভ হিয়ার। হি হ্যাজ নেভার ওয়ান্স ডান দ্যাট ফর মি।
+sagnik | chat | So. Lifts. | সো। লিফটস।
+sagnik | chat | I clean regularly. | আই ক্লিন রেগুলারলি।
+sagnik | happy | Okay. One round of Valorant, then we go out. | ওকে। ওয়ান রাউন্ড অফ ভ্যালোরেন্ট, দেন উই গো আউট।
+sagnik | happy | Bebez, did you see that? Tell me you saw that. | বেবেজ, ডিড ইউ সি দ্যাট? টেল মি ইউ saw দ্যাট।
+sagnik | anger | That was lag. | দ্যাট ওয়াজ ল্যাগ।
+sagnik | surprise | Since when can you aim?! | সিন্স হোয়েন ক্যান ইউ এইম?!
+sagnik | chat | The one you’ve been pressing. At the wall. | দ্য ওয়ান ইউ হ্যাভ বিন প্রেসিং। অ্যাট দ্য ওয়াল।
+sagnik | chat | What do you call a co-operative with nothing innovative in it? | হোয়াট ডু ইউ কল আ কো-অপারেটিভ উইথ নাথিং ইনোভেটিভ ইন ইট?
+sagnik | chat | Home. | হোম।
+sagnik | chat | It’s one rug. That’s not hogging. That’s sharing. | ইটস ওয়ান রাগ। দ্যাটস নট হগিং। দ্যাটস শেয়ারিং।
+sagnik | happy | He knows you’re up here. He’s telling everyone. | হি নোজ ইউ আর আপ হিয়ার। হি ইজ টেলিং এভরিওয়ান।
+sagnik | chat | That one’s a plane. | দ্যাট ওয়ান ইজ আ প্লেন।
+sagnik | happy | It’s how it goes now. | ইটস হাউ ইট গোজ নাউ।
+sagnik | chat | You wanted stars, bebez. | ইউ ওয়ান্টেড স্টারস, বেবেজ।
+sagnik | chat | I know that I’m drunk, but trust me. I am starting to fall in love with you. | আই নো দ্যাট আই অ্যাম ড্রাঙ্ক, বাট ট্রাস্ট মি। আই অ্যাম স্টার্টিং টু ফল ইন লাভ উইথ ইউ।
+sagnik | happy | Kolkata heard you say that. | কলকাতা হার্ড ইউ সে দ্যাট।
+sagnik | chat | Looks good. | লুকস গুড।
+sagnik | happy | Kalu looks good. | কালু লুকস গুড।
+sagnik | chat | Five minutes. It’ll stop. | ফাইভ মিনিটস। ইট উইল স্টপ।
+sagnik | chat | And does it stop? | অ্যান্ড ডাজ ইট স্টপ?
+sagnik | happy | Ours now. | আওয়ার্স নাউ।
+sagnik | happy | Then we’re guests. Say hello to the owner. | দেন উই আর গেস্টস। সে হ্যালো টু দ্য ওনার।
+sagnik | chat | Then we live here now, bebez. | দেন উই লিভ হিয়ার নাউ, বেবেজ।
+sagnik | chat | The cat’s name is on the lease. | দ্য ক্যাটস নেম ইজ অন দ্য লিজ।
+sagnik | chat | Mint. Again. | মিন্ট। এগেইন।
+sagnik | chat | It’s a cigarette, bebez. | ইটস আ সিগারেট, বেবেজ।
+sagnik | disgust | Yours smells like toothpaste. | ইয়োর্স স্মেলস লাইক টুথপেস্ট।
+sagnik | chat | This is one. | দিস ইজ ওয়ান।
+sagnik | chat | Maths was not part of the deal. | ম্যাথস ওয়াজ নট পার্ট অফ দ্য ডিল।
+sagnik | sad | We should quit. | উই শুড কুইট।
+sagnik | chat | Tomorrow? | টুমরো?
+sagnik | chat | It was both of us. | ইট ওয়াজ বোথ অফ আস।
+sagnik | chat | One. Then I go and find her. | ওয়ান। দেন আই গো অ্যান্ড ফাইন্ড হার।
+sagnik | fear | She’s going to smell this on me. | শি ইজ গোয়িং টু স্মেল দিস অন মি।
+sagnik | chat | Worth it. No. Not worth it. Okay, a little. | ওয়ার্থ ইট। নো। নট ওয়ার্থ ইট। ওকে, আ লিটল।
+sagnik | surprise | FAHHH! | আআআহ!
+sagnik | happy | No wait, listen | নো ওয়েট, লিসেন!
+sagnik | surprise | And THEN | অ্যান্ড দেন!
+sagnik | happy | Shut up, same! | শাট আপ, সেম!
+sagnik | happy | Okay but imagine | ওকে বাট ইম্যাজিন!
+sagnik | happy | That’s so specific | দ্যাটস সো স্পেসিফিক!
+sagnik | chat | I have a theory | আই হ্যাভ আ থিওরি।
+sagnik | surprise | You did NOT | ইউ ডিড নট!
+sagnik | chat | One more thing | ওয়ান মোর থিং।
+sagnik | happy | Haan, bolo bolo | হ্যাঁ, বলো বলো!
+sagnik | surprise | Arre! | আরে!
+sagnik | happy | Hold on, hold on | হোল্ড অন, হোল্ড অন!
+sagnik | surprise | Nooo, really? | নোওও, রিয়েলি?
+sagnik | surprise | Wait, go back | ওয়েট, গো ব্যাক!
+sagnik | happy | I KNEW it | আই নিউ ইট!
+sagnik | fear | Sorry kaku! | সরি কাকু!
+sagnik | fear | Jacchi, jacchi! | যাচ্ছি, যাচ্ছি!
+sagnik | fear | Extremely sorry, jethu! | এক্সট্রিমলি সরি, জেঠু!
+sagnik | fear | Bhul hoye geche! | ভুল হয়ে গেছে!
+sagnik | chat | You’ve named every cat after food. | ইউ হ্যাভ নেমড এভরি ক্যাট আফটার ফুড।
+sagnik | sad | She likes you more than she likes me. | শি লাইকস ইউ মোর দ্যান শি লাইকস মি।
+sagnik | sad | We can’t take this one home either. | উই কান্ট টেক দিস ওয়ান হোম আইদার।
+sagnik | chat | I timed the last one. Nine minutes. | আই টাইমড দ্য লাস্ট ওয়ান। নাইন মিনিটস।
+sagnik | happy | Okay, that is a very good cat. | ওকে, দ্যাট ইজ আ ভেরি গুড ক্যাট।
+sagnik | happy | Oh. Hello there. | ওহ। হ্যালো দেয়ার।
+sagnik | surprise | Is that a cat? That’s a cat. | ইজ দ্যাট আ ক্যাট? দ্যাটস আ ক্যাট।
+sagnik | happy | I’m late. But that’s a cat. | আই অ্যাম লেট। বাট দ্যাটস আ ক্যাট।
+sagnik | chat | Don’t tell anyone I stopped for you. | ডোন্ট টেল এনিওয়ান আই স্টপড ফর ইউ।
+sagnik | happy | Okay. Wish me luck, boss. | ওকে। উইশ মি লাক, বস।
+sagnik | chat | One minute. I’m already late anyway. | ওয়ান মিনিট। আই অ্যাম অলরেডি লেট এনিওয়ে।
+sagnik | happy | You wait here. I’ll bring someone to meet you. | ইউ ওয়েট হিয়ার। আই উইল ব্রিং সামওয়ান টু মিট ইউ।
+sagnik | sad | Sorry, cat. I’m really late. | সরি, ক্যাট। আই অ্যাম রিয়েলি লেট।
+sagnik | chat | Next time, boss. Promise. | নেক্সট টাইম, বস। প্রমিস।
+sagnik | happy | HAHAHA. Raina. That’s not left. | রায়না। দ্যাটস নট লেফট।
+sagnik | happy | Hahaha! Your other left, navigator. | ইয়োর আদার লেফট, ন্যাভিগেটর।
+sagnik | happy | Pfft. Google Maps is crying right now. | গুগল ম্যাপস ইজ ক্রাইং রাইট নাউ।
+sagnik | happy | Hahaha, okay, scenic route it is. | ওকে, সিনিক রুট ইট ইজ।
+sagnik | happy | You’re holding the phone upside down, aren’t you? | ইউ আর হোল্ডিং দ্য ফোন আপসাইড ডাউন, আরন্ট ইউ?
+sagnik | happy | Haha! It’s okay. More time with you. | ইটস ওকে। মোর টাইম উইথ ইউ।
+sagnik | chat | We’ve been past this tree. I’ve named the tree. | উই হ্যাভ বিন পাস্ট দিস ট্রি। আই হ্যাভ নেমড দ্য ট্রি।
+sagnik | happy | Hehe. Lost again, and somehow I don’t mind. | লস্ট এগেইন, অ্যান্ড সামহাউ আই ডোন্ট মাইন্ড।
+sagnik | happy | Hahaha! Best worst navigator in Kolkata. | বেস্ট ওয়ার্স্ট ন্যাভিগেটর ইন কলকাতা।
+sagnik | surprise | Straight through that? I’m a Ronin, not a bulldozer. | স্ট্রেট থ্রু দ্যাট? আই অ্যাম আ রনিন, নট আ বুলডোজার।
+sagnik | happy | There’s no road there, genius. | দেয়ার ইজ নো রোড দেয়ার, জিনিয়াস।
+sagnik | happy | Haha, that’s someone’s house. | দ্যাটস সামওয়ান্স হাউস।
+sagnik | chat | Which way, navigator? | হুইচ ওয়ে, ন্যাভিগেটর?
+sagnik | fear | Left? Right? Raina? | লেফট? রাইট? রায়না?
+sagnik | surprise | Hello? Google Maps? | হ্যালো? গুগল ম্যাপস?
+sagnik | chat | Bolo, kon dike? | বলো, কোন দিকে?
+sagnik | happy | Theek hai, navigator! | ঠিক হ্যায়, ন্যাভিগেটর!
+sagnik | happy | Look at you, reading maps. | লুক অ্যাট ইউ, রিডিং ম্যাপস।
+sagnik | happy | Perfect, bebez. | পারফেক্ট, বেবেজ।
+sagnik | happy | Yes ma’am. | ইয়েস ম্যাম।
+sagnik | happy | We made it. Only because of you. | উই মেড ইট। ওনলি বিকজ অফ ইউ।
+sagnik | happy | And we’re here. Five stars, navigator. | অ্যান্ড উই আর হিয়ার। ফাইভ স্টারস, ন্যাভিগেটর।
+sagnik | chat | You missed a cat back there, you know. | ইউ মিসড আ ক্যাট ব্যাক দেয়ার, ইউ নো।
+sagnik | surprise | Not one wrong turn. Who ARE you? | নট ওয়ান রং টার্ন। হু আর ইউ?
+sagnik | chat | It’s nothing. It’s one drop. | ইটস নাথিং। ইটস ওয়ান ড্রপ।
+sagnik | chat | That’s just… humidity. | দ্যাটস জাস্ট… হিউমিডিটি।
+sagnik | chat | It won’t rain. Trust me. | ইট ওন্ট রেইন। ট্রাস্ট মি।
+sagnik | happy | Say no more. | সে নো মোর।
+sagnik | happy | Already braking. | অলরেডি ব্রেকিং।
+sagnik | happy | Best directions you’ve given all day. | বেস্ট ডিরেকশনস ইউ হ্যাভ গিভেন অল ডে।
+sagnik | chat | Smoke break? | স্মোক ব্রেক?
+sagnik | chat | Stopping for one. | স্টপিং ফর ওয়ান।
+sagnik | chat | Two minutes. One smoke. | টু মিনিটস। ওয়ান স্মোক।
+sagnik | disgust | In this rain? They’ll go soggy. | ইন দিস রেইন? দে উইল গো সগি।
+sagnik | chat | One drop on it and it’s over. Let it stop first. | ওয়ান ড্রপ অন ইট অ্যান্ড ইটস ওভার। লেট ইট স্টপ ফার্স্ট।
+sagnik | chat | Okay. Enough. She’s waiting. | ওকে। এনাফ। শি ইজ ওয়েটিং।
+sagnik | sad | Last one. I say that every time. | লাস্ট ওয়ান। আই সে দ্যাট এভরি টাইম।
+sagnik | chat | That was a roof, navigator. | দ্যাট ওয়াজ আ রুফ, ন্যাভিগেটর।
+sagnik | fear | Navigator. The roof. We passed the roof. | ন্যাভিগেটর। দ্য রুফ। উই পাসড দ্য রুফ।
+sagnik | chat | Five more minutes? | ফাইভ মোর মিনিটস?
+sagnik | chat | We could wait. To be safe. | উই কুড ওয়েট। টু বি সেফ।
+sagnik | chat | I can still hear a drop. Let’s wait. | আই ক্যান স্টিল হিয়ার আ ড্রপ। লেটস ওয়েট।
+sagnik | surprise | You weren’t supposed to find that one yet. | ইউ ওয়্যারন্ট সাপোজড টু ফাইন্ড দ্যাট ওয়ান ইয়েট।
+sagnik | chat | Oh. That. I forgot I left that there. | ওহ। দ্যাট। আই ফরগট আই লেফট দ্যাট দেয়ার।
+sagnik | happy | I have no idea who wrote that. Nice handwriting though. | আই হ্যাভ নো আইডিয়া হু রোট দ্যাট। নাইস হ্যান্ডরাইটিং দো।
+sagnik | fear | Okay, don’t read it out loud. | ওকে, ডোন্ট রিড ইট আউট লাউড।
+sagnik | chat | If you found this one, you are on the wrong side of the road. So was I. | ইফ ইউ ফাউন্ড দিস ওয়ান, ইউ আর অন দ্য রং সাইড অফ দ্য রোড। সো ওয়াজ আই।
+sagnik | chat | This is where you waited while I went all the way around again. Thank you for not leaving. | দিস ইজ হোয়্যার ইউ ওয়েটেড হোয়াইল আই ওয়েন্ট অল দ্য ওয়ে অ্যারাউন্ড এগেইন। থ্যাঙ্ক ইউ ফর নট লিভিং।
+sagnik | happy | How to find Biswa Bangla: look up. It is the giant ring in the sky. I know. I know. | হাউ টু ফাইন্ড বিশ্ব বাংলা। লুক আপ। ইট ইজ দ্য জায়ান্ট রিং ইন দ্য স্কাই। আই নো। আই নো।
+sagnik | happy | The very next day. You said “fuck the rules”, and I have never agreed with anything faster. | দ্য ভেরি নেক্সট ডে। ইউ সেড, ফাক দ্য রুলস, অ্যান্ড আই হ্যাভ নেভার এগ্রিড উইথ এনিথিং ফাস্টার।
+sagnik | chat | We never came down this road. You found it, so it is yours now. Give it a good name. | উই নেভার কেম ডাউন দিস রোড। ইউ ফাউন্ড ইট, সো ইট ইজ ইয়োর্স নাউ। গিভ ইট আ গুড নেম।
+sagnik | chat | We talked until this place closed. The shop ran out of evening before we ran out of things to say. | উই টকড আনটিল দিস প্লেস ক্লোজড। দ্য শপ র‍্যান আউট অফ ইভনিং বিফোর উই র‍্যান আউট অফ থিংস টু সে।
+sagnik | chat | Helmet check. Is it tied properly? Come here, let me see. I just like doing it. | হেলমেট চেক। ইজ ইট টায়েড প্রপারলি? কাম হিয়ার, লেট মি সি। আই জাস্ট লাইক ডুয়িং ইট।
+sagnik | chat | The building is called Innovative. I have lived in it. Nothing is. | দ্য বিল্ডিং ইজ কলড ইনোভেটিভ। আই হ্যাভ লিভড ইন ইট। নাথিং ইজ।
+sagnik | chat | You are completely lost, aren’t you? Good. More time with you. | ইউ আর কমপ্লিটলি লস্ট, আরন্ট ইউ? গুড। মোর টাইম উইথ ইউ।
+sagnik | chat | Kalu guards this one. If you are reading it, he let you through. He does not do that for everybody. | কালু গার্ডস দিস ওয়ান। ইফ ইউ আর রিডিং ইট, হি লেট ইউ থ্রু। হি ডাজ নট ডু দ্যাট ফর এভরিবডি।
+sagnik | chat | One rug, two people, and dogs shouting at nothing. I would trade most places for that porch. | ওয়ান রাগ, টু পিপল, অ্যান্ড ডগস শাউটিং অ্যাট নাথিং। আই উড ট্রেড মোস্ট প্লেসেস ফর দ্যাট পোর্চ।
+sagnik | chat | You don’t have to say anything up here. We didn’t. | ইউ ডোন্ট হ্যাভ টু সে এনিথিং আপ হিয়ার। উই ডিডন্ট।
+sagnik | chat | Bebez. You found every single one. I went to the wrong side of the road once, and I still ended up in the right place. Seven days in a row was not enough. Open the album. Look how many of them are us. | বেবেজ। ইউ ফাউন্ড এভরি সিঙ্গল ওয়ান। আই ওয়েন্ট টু দ্য রং সাইড অফ দ্য রোড ওয়ান্স, অ্যান্ড আই স্টিল এন্ডেড আপ ইন দ্য রাইট প্লেস। সেভেন ডেজ ইন আ রো ওয়াজ নট এনাফ। ওপেন দ্য অ্যালবাম। লুক হাউ মেনি অফ দেম আর আস।
+sagnik | sad | Bebez. Bebez, wait. Not on the phone. Please. | বেবেজ। বেবেজ, ওয়েট। নট অন দ্য ফোন। প্লিজ।
+sagnik | sad | We worked so hard on this. There is a whole motorcycle in here. | উই ওয়ার্কড সো হার্ড অন দিস। দেয়ার ইজ আ হোল মোটরসাইকেল ইন হিয়ার।
+sagnik | sad | And then we made a rule that nobody can ride on it. | অ্যান্ড দেন উই মেড আ রুল দ্যাট নোবডি ক্যান রাইড অন ইট।
+sagnik | sad | It wasn’t! | ইট ওয়াজন্ট!
+sagnik | sad | So please, bebez. Please. Open it on the laptop. | সো প্লিজ, বেবেজ। প্লিজ। ওপেন ইট অন দ্য ল্যাপটপ।
+sagnik | surprise | She said NO? | শি সেড নো?
+sagnik | fear | Claude! Claude, stay with me! Bebez, look what you did! | ক্লড! ক্লড, স্টে উইথ মি! বেবেজ, লুক হোয়াট ইউ ডিড!
+sagnik | sad | Kalu is in there, bebez. Kalu is waiting for you. | কালু ইজ ইন দেয়ার, বেবেজ। কালু ইজ ওয়েটিং ফর ইউ।
+sagnik | happy | YES! Bebez! Okay! Go get the laptop! Headphones also! | ইয়েস! বেবেজ! ওকে! গো গেট দ্য ল্যাপটপ! হেডফোনস অলসো!
+sagnik | happy | See you on the rong side. | সি ইউ অন দ্য রং সাইড।
+raina | chat | Mio Amore? I don’t see you. | মিও আমোরে? আই ডোন্ট সি ইউ।
+raina | chat | Sagnik… I can see the purple sign. | সাগ্নিক… আই ক্যান সি দ্য পার্পল সাইন।
+raina | chat | It’s across the road. You’re on the other side. | ইটস অ্যাক্রস দ্য রোড। ইউ আর অন দ্য আদার সাইড।
+raina | chat | Look across the road. The cream building, with the red letters. | লুক অ্যাক্রস দ্য রোড। দ্য ক্রিম বিল্ডিং, উইথ দ্য রেড লেটার্স।
+raina | happy | Yes, Sagnik. The other side. | ইয়েস, সাগ্নিক। দ্য আদার সাইড।
+raina | happy | Hi. You found it. | হাই। ইউ ফাউন্ড ইট।
+raina | chat | You could have just handed it to me, you know. | ইউ কুড হ্যাভ জাস্ট হ্যান্ডেড ইট টু মি, ইউ নো।
+raina | happy | So we’re really hanging out again? Two days in a row? | সো উই আর রিয়েলি হ্যাংগিং আউট এগেইন? টু ডেজ ইন আ রো?
+raina | happy | Probably. | প্রোবাবলি।
+raina | happy | Crackpot. | ক্র্যাকপট।
+raina | happy | One Irish coffee, please. | ওয়ান আইরিশ কফি, প্লিজ।
+raina | surprise | You came to a coffee place… for a mojito. | ইউ কেম টু আ কফি প্লেস… ফর আ মোহিতো।
+raina | happy | Those are for sharing, right? | দোজ আর ফর শেয়ারিং, রাইট?
+raina | surprise | Cha? Not a coffee person? | চা? নট আ কফি পার্সন?
+raina | happy | So you brought me to meet the family. On day one. | সো ইউ ব্রট মি টু মিট দ্য ফ্যামিলি। অন ডে ওয়ান।
+raina | chat | Is it weird that this doesn’t feel like a first date? | ইজ ইট উইয়ার্ড দ্যাট দিস ডাজন্ট ফিল লাইক আ ফার্স্ট ডেট?
+raina | chat | …Tomorrow? | টুমরো?
+raina | happy | So where are we going today? | সো হোয়্যার আর উই গোয়িং টুডে?
+raina | chat | Is it? | ইজ ইট?
+raina | surprise | Who is THAT. | হু ইজ দ্যাট?
+raina | happy | Hi Kalu. Hi. Hello, sir. | হাই কালু। হাই। হ্যালো, স্যার।
+raina | happy | He has taste. | হি হ্যাজ টেস্ট।
+raina | happy | Big fan. | বিগ ফ্যান।
+raina | chat | You said that two rounds ago. | ইউ সেড দ্যাট টু রাউন্ডস এগো।
+raina | surprise | Okay. That was actually good. Don’t make it a thing. | ওকে। দ্যাট ওয়াজ অ্যাকচুয়ালি গুড। ডোন্ট মেক ইট আ থিং।
+raina | happy | You missed the one standing still. | ইউ মিসড দ্য ওয়ান স্ট্যান্ডিং স্টিল।
+raina | happy | It was not lag. | ইট ওয়াজ নট ল্যাগ।
+raina | chat | Since always. You never asked. | সিন্স অলওয়েজ। ইউ নেভার আস্কড।
+raina | surprise | Which one is shoot? | হুইচ ওয়ান ইজ শুট?
+raina | anger | Don’t. | ডোন্ট।
+raina | chat | …Why was that one almost sweet? | হোয়াই ওয়াজ দ্যাট ওয়ান অলমোস্ট সুইট?
+raina | anger | You’re hogging the rug. | ইউ আর হগিং দ্য রাগ।
+raina | sad | My feet are outside, Motkesh. | মাই ফিট আর আউটসাইড, মোটকেশ।
+raina | surprise | Is that Kalu barking? | ইজ দ্যাট কালু বার্কিং?
+raina | chat | Let me have it, Motkesh. | লেট মি হ্যাভ ইট, মোটকেশ।
+raina | happy | That is not how it goes. | দ্যাট ইজ নট হাউ ইট গোজ।
+raina | sad | It’s freezing. | ইটস ফ্রিজিং।
+raina | chat | I did. …There are so many. | আই ডিড। দেয়ার আর সো মেনি।
+raina | anger | It was sunny. Two minutes ago it was SUNNY. | ইট ওয়াজ সানি। টু মিনিটস এগো ইট ওয়াজ সানি!
+raina | sad | My hair, Motkesh. | মাই হেয়ার, মোটকেশ।
+raina | sad | It looks like Kalu. | ইট লুকস লাইক কালু।
+raina | chat | That’s what you say about Valorant. | দ্যাটস হোয়াট ইউ সে অ্যাবাউট ভ্যালোরেন্ট।
+raina | sad | It does not stop. | ইট ডাজ নট স্টপ।
+raina | surprise | Whose plastic sheet is this? | হুজ প্লাস্টিক শিট ইজ দিস?
+raina | surprise | There’s already someone sitting here. | দেয়ার ইজ অলরেডি সামওয়ান সিটিং হিয়ার।
+raina | happy | Hello, sir. Lovely place. | হ্যালো, স্যার। লাভলি প্লেস।
+raina | chat | And if it doesn’t stop? | অ্যান্ড ইফ ইট ডাজন্ট স্টপ?
+raina | happy | With the cat? | উইথ দ্য ক্যাট?
+raina | happy | …Okay. I’m fine with that. | ওকে। আই অ্যাম ফাইন উইথ দ্যাট।
+raina | happy | It’s fresh. | ইটস ফ্রেশ।
+raina | happy | It’s a FRESH cigarette. | ইটস আ ফ্রেশ সিগারেট!
+raina | disgust | Yours smells like a burnt tyre. | ইয়োর্স স্মেলস লাইক আ বার্ন্ট টায়ার।
+raina | happy | So mine wins. | সো মাইন উইনস।
+raina | chat | One. We said one. | ওয়ান। উই সেড ওয়ান।
+raina | happy | This is one EACH. | দিস ইজ ওয়ান ইচ!
+raina | chat | We should. | উই শুড।
+raina | chat | You said that yesterday, Motkesh. | ইউ সেড দ্যাট ইয়েস্টারডে, মোটকেশ।
+raina | chat | If my jacket smells, it was you. | ইফ মাই জ্যাকেট স্মেলস, ইট ওয়াজ ইউ।
+raina | anger | It was YOU. | ইট ওয়াজ ইউ!
+raina | happy | No wait, listen | নো ওয়েট, লিসেন!
+raina | surprise | And THEN | অ্যান্ড দেন!
+raina | happy | Shut up, same! | শাট আপ, সেম!
+raina | happy | Okay but imagine | ওকে বাট ইম্যাজিন!
+raina | happy | That’s so specific | দ্যাটস সো স্পেসিফিক!
+raina | chat | I have a theory | আই হ্যাভ আ থিওরি।
+raina | surprise | You did NOT | ইউ ডিড নট!
+raina | chat | One more thing | ওয়ান মোর থিং।
+raina | happy | Haan, bolo bolo | হ্যাঁ, বলো বলো!
+raina | surprise | Arre! | আরে!
+raina | happy | Hold on, hold on | হোল্ড অন, হোল্ড অন!
+raina | surprise | Nooo, really? | নোওও, রিয়েলি?
+raina | surprise | Wait, go back | ওয়েট, গো ব্যাক!
+raina | happy | I KNEW it | আই নিউ ইট!
+raina | happy | Hehehe. He got you. | হি গট ইউ!
+raina | happy | I’m with kaku on this one. | আই অ্যাম উইথ কাকু অন দিস ওয়ান।
+raina | happy | You got told off. By a kaku. In public. | ইউ গট টোল্ড অফ। বাই আ কাকু। ইন পাবলিক।
+raina | anger | Say sorry properly! | সে সরি প্রপারলি!
+raina | fear | You okay?! …Is the bike okay? | ইউ ওকে?! ইজ দ্য বাইক ওকে?
+raina | happy | I’m fine. Your ego? | আই অ্যাম ফাইন। ইয়োর ইগো?
+raina | chat | That was the other brake. | দ্যাট ওয়াজ দ্য আদার ব্রেক।
+raina | happy | Nobody saw that. I saw that. | নোবডি saw দ্যাট। আই saw দ্যাট।
+raina | surprise | Stop stop STOP. Cat! | স্টপ স্টপ স্টপ। ক্যাট!
+raina | surprise | Sagnik. SAGNIK. There’s a cat. | সাগ্নিক। সাগ্নিক! দেয়ার ইজ আ ক্যাট।
+raina | happy | Cat on the left! Please please please. | ক্যাট অন দ্য লেফট! প্লিজ প্লিজ প্লিজ!
+raina | happy | Motkesh, that one has a tiny face. Stop! | মোটকেশ, দ্যাট ওয়ান হ্যাজ আ টাইনি ফেস। স্টপ!
+raina | surprise | Brake! Billi! | ব্রেক! বিল্লি!
+raina | happy | I need to say hi to that cat. It’s an emergency. | আই নিড টু সে হাই টু দ্যাট ক্যাট। ইটস অ্যান ইমার্জেন্সি।
+raina | sad | …You didn’t stop. | ইউ ডিডন্ট স্টপ।
+raina | sad | That cat was waiting for me. Personally. | দ্যাট ক্যাট ওয়াজ ওয়েটিং ফর মি। পার্সোনালি।
+raina | anger | Wow. Okay. Wow. | ওয়াও। ওকে। ওয়াও।
+raina | anger | Fine. It’s fine. I’m FINE. | ফাইন। ইটস ফাইন। আই অ্যাম ফাইন!
+raina | sad | She had socks, Motkesh. Little white socks. | শি হ্যাড সকস, মোটকেশ। লিটল হোয়াইট সকস।
+raina | anger | Hmph. | হুঁহ!
+raina | anger | … | হুম।
+raina | anger | I’m not talking to you. | আই অ্যাম নট টকিং টু ইউ।
+raina | anger | Don’t “what happened” me. | ডোন্ট হোয়াট হ্যাপেন্ড মি।
+raina | anger | You know what you did. | ইউ নো হোয়াট ইউ ডিড।
+raina | anger | Okay. ONE more cat. Last chance. | ওকে। ওয়ান মোর ক্যাট। লাস্ট চান্স।
+raina | chat | There’s another one. Redeem yourself. | দেয়ার ইজ অ্যানাদার ওয়ান। রিডিম ইয়োরসেলফ।
+raina | happy | Fine. You’re forgiven. The cat put in a word. | ফাইন। ইউ আর ফরগিভেন। দ্য ক্যাট পুট ইন আ ওয়ার্ড।
+raina | happy | Okay, I like you again. | ওকে, আই লাইক ইউ এগেইন।
+raina | anger | Shut up, the map rotated! | শাট আপ, দ্য ম্যাপ রোটেটেড!
+raina | anger | It said left. The arrow LOOKED left. | ইট সেড লেফট। দ্য অ্যারো লুকড লেফট!
+raina | happy | I was testing you. | আই ওয়াজ টেস্টিং ইউ।
+raina | anger | Stop laughing and drive! | স্টপ লাফিং অ্যান্ড ড্রাইভ!
+raina | surprise | The blue line moved. I swear. | দ্য ব্লু লাইন মুভড। আই সোয়্যার।
+raina | surprise | Left! Left! | লেফট! লেফট!
+raina | surprise | Right here! | রাইট হিয়ার!
+raina | surprise | Straight, straight! | স্ট্রেট, স্ট্রেট!
+raina | surprise | Was that… a drop? | ওয়াজ দ্যাট… আ ড্রপ?
+raina | surprise | Sagnik. Something fell on my nose. | সাগ্নিক। সামথিং ফেল অন মাই নোজ।
+raina | fear | Why is it dark? It’s not even late. | হোয়াই ইজ ইট ডার্ক? ইটস নট ইভেন লেট।
+raina | fear | Umm. Look up. | উম। লুক আপ।
+raina | chat | Motkesh, stop the bike. Smoke break. | মোটকেশ, স্টপ দ্য বাইক। স্মোক ব্রেক।
+raina | happy | Pull over, pull over. One cigarette. | পুল ওভার, পুল ওভার। ওয়ান সিগারেট।
+raina | chat | Side please. I need a smoke. | সাইড প্লিজ। আই নিড আ স্মোক।
+raina | happy | Finally. | ফাইনালি।
+raina | happy | I thought you’d never ask. | আই থট ইউ উড নেভার আস্ক।
+raina | happy | I’ve got my mint ones. | আই হ্যাভ গট মাই মিন্ট ওয়ানস।
+raina | chat | Okay. That was the last one. Today. | ওকে। দ্যাট ওয়াজ দ্য লাস্ট ওয়ান। টুডে।
+raina | anger | In the bin. Not on the road. The BIN. | ইন দ্য বিন। নট অন দ্য রোড। দ্য বিন!
+raina | chat | Done. Come, I’m getting cold. | ডান। কাম, আই অ্যাম গেটিং কোল্ড।
+raina | fear | SAGNIK. RAIN. STOP SOMEWHERE! | সাগ্নিক! রেইন! স্টপ সামহোয়্যার!
+raina | fear | My HAIR! Find a roof! | মাই হেয়ার! ফাইন্ড আ রুফ!
+raina | anger | You said it won’t rain! | ইউ সেড ইট ওন্ট রেইন!
+raina | fear | Go go go, find some shade! | গো গো গো, ফাইন্ড সাম শেড!
+raina | surprise | There! Under the blue plastic! | দেয়ার! আন্ডার দ্য ব্লু প্লাস্টিক!
+raina | surprise | Blue plastic! There! Stop stop stop! | ব্লু প্লাস্টিক! দেয়ার! স্টপ স্টপ স্টপ!
+raina | anger | That was the shelter, Sagnik. THAT was the shelter. | দ্যাট ওয়াজ দ্য শেল্টার, সাগ্নিক। দ্যাট ওয়াজ দ্য শেল্টার!
+raina | anger | We just drove past the only roof in New Town. | উই জাস্ট ড্রোভ পাস্ট দ্য ওনলি রুফ ইন নিউ টাউন।
+raina | sad | There is water in my shoes. In my SHOES. | দেয়ার ইজ ওয়াটার ইন মাই শুজ। ইন মাই শুজ!
+raina | sad | I am ninety percent rain now. | আই অ্যাম নাইন্টি পার্সেন্ট রেইন নাউ।
+raina | anger | It stopped. Obviously. NOW it stopped. | ইট স্টপড। অবভিয়াসলি। নাউ ইট স্টপড।
+raina | surprise | Oh. It stopped. | ওহ। ইট স্টপড।
+raina | chat | Hey. It’s over. | হেই। ইটস ওভার।
+raina | happy | Look, it’s clearing. | লুক, ইটস ক্লিয়ারিং।
+raina | surprise | Did you write this? When did you write this? | ডিড ইউ রাইট দিস? হোয়েন ডিড ইউ রাইট দিস?
+raina | surprise | Sagnik. There’s a NOTE. | সাগ্নিক। দেয়ার ইজ আ নোট!
+raina | surprise | Wait, how many of these are there? | ওয়েট, হাউ মেনি অফ দিজ আর দেয়ার?
+raina | happy | I’m keeping this one. | আই অ্যাম কিপিং দিস ওয়ান।
+raina | happy | Her name is Mishti now. | হার নেম ইজ মিষ্টি নাউ।
+raina | happy | Her name is Biryani now. | হার নেম ইজ বিরিয়ানি নাউ।
+raina | happy | Her name is Momo now. | হার নেম ইজ মোমো নাউ।
+raina | happy | Her name is Luchi now. | হার নেম ইজ লুচি নাউ।
+raina | happy | Her name is Rosogolla now. | হার নেম ইজ রসগোল্লা নাউ।
+raina | happy | Her name is Phuchka now. | হার নেম ইজ ফুচকা নাউ।
+raina | happy | Her name is Chanachur now. | হার নেম ইজ চানাচুর নাউ।
+raina | happy | Her name is Nolen Gur now. | হার নেম ইজ নলেন গুড় নাউ।
+raina | happy | Her name is Jhalmuri now. | হার নেম ইজ ঝালমুড়ি নাউ।
+raina | happy | Her name is Payesh now. | হার নেম ইজ পায়েস নাউ।
+raina | happy | Her name is Beguni now. | হার নেম ইজ বেগুনি নাউ।
+thakuma | happy | O kamray na, ma. Khub bhalo chhele. | ও কামড়ায় না, মা। খুব ভালো ছেলে।
+thakuma | happy | Dekho! Tomake pochhondo kore phelechhe. | দেখো! তোমাকে পছন্দ করে ফেলেছে।
+subham | chat | Oh. You must be Raina. | ओह। यू मस्ट बी रैना।
+subham | chat | He does not. | ही डज़ नॉट।
+subham | chat | Bhai, headphones laga le. | भाई, हेडफ़ोन्स लगा ले।
+subham | anger | Who finished my Maggi? | हू फ़िनिश्ड माय मैगी?
+subham | chat | We can hear you two laughing, you know. | वी कैन हियर यू टू लाफ़िंग, यू नो।
+subham | happy | Ek round Valo? | एक राउंड वैलो?
+subham | anger | Door bandh kar! | डोर बंद कर!
+aman | happy | The famous Raina! He cleaned the entire flat for this. | द फ़ेमस रैना! ही क्लीन्ड द एंटायर फ़्लैट फ़ॉर दिस।
+aman | anger | Bhai, headphones laga le. | भाई, हेडफ़ोन्स लगा ले।
+aman | anger | Who finished my Maggi? | हू फ़िनिश्ड माय मैगी?
+aman | chat | We can hear you two laughing, you know. | वी कैन हियर यू टू लाफ़िंग, यू नो।
+aman | happy | Ek round Valo? | एक राउंड वैलो?
+aman | anger | Door bandh kar! | डोर बंद कर!
+uncle | anger | Ei je dada! Eta ki racing track peyechen? Ghaash-e bike chalaben na! | এই যে দাদা! এটা কি রেসিং ট্র্যাক পেয়েছেন? ঘাসে বাইক চালাবেন না!
+uncle | anger | Arre baba, eto boro road thakte ghaash keno? Reverse, reverse! | আরে বাবা, এত বড় রোড থাকতে ঘাস কেন? রিভার্স, রিভার্স!
+uncle | anger | Ei bhai! Ekhane morning walk hoy, motocross noy! | এই ভাই! এখানে মর্নিং ওয়াক হয়, মোটোক্রস নয়!
+uncle | chat | Helmet porechen, very good. Ebar brain-tao porun, please. | হেলমেট পরেছেন, ভেরি গুড। এবার ব্রেনটাও পরুন, প্লিজ।
+uncle | surprise | Ki dada, GPS bolchhe “turn left into the gaach”? | কী দাদা, জিপিএস বলছে, টার্ন লেফট ইনটু দ্য গাছ?
+uncle | anger | Board-e likha ache KEEP OFF THE GRASS. Porte paren na? English medium na Bangla medium? | বোর্ডে লেখা আছে, কিপ অফ দ্য গ্রাস। পড়তে পারেন না? ইংলিশ মিডিয়াম, না বাংলা মিডিয়াম?
+uncle | anger | Ei ghaash ami nijer haate jol diyechi! Personally! Since 2009! | এই ঘাসে আমি নিজের হাতে জল দিয়েছি! পার্সোনালি! সিন্স টু থাউজ্যান্ড নাইন!
+uncle | disgust | Chhi chhi chhi. Eto shundor bike, eto kharap driving. | ছি ছি ছি। এত সুন্দর বাইক, এত খারাপ ড্রাইভিং।
+uncle | anger | Dada, eta shortcut noy. Eta amar bagaan. Ghurun, ghurun! | দাদা, এটা শর্টকাট নয়। এটা আমার বাগান। ঘুরুন, ঘুরুন!
+uncle | chat | Police dakbo, na cha khaben? Dutoi possible. Kintu age bike namaan! | পুলিশ ডাকব, না চা খাবেন? দুটোই পসিবল। কিন্তু আগে বাইক নামান!
+uncle | sad | Amader shomoy cycle chhilo. Ghaash-o bhalo chhilo. Ekhon dekhun! | আমাদের সময় সাইকেল ছিল। ঘাসও ভালো ছিল। এখন দেখুন!
+uncle | anger | Ek minute. Ek minute! Ei tyre-er daag ke porishkar korbe? Apnar Ronin? | এক মিনিট। এক মিনিট! এই টায়ারের দাগ কে পরিষ্কার করবে? আপনার রনিন?
+uncle | anger | Ami committee-r meeting-e apnar naam tulbo. Agenda number one! | আমি কমিটির মিটিংয়ে আপনার নাম তুলব। এজেন্ডা নাম্বার ওয়ান!
+uncle | chat | Road ta ki apnar pochhondo holo na? Colour change kore debo? | রোডটা কি আপনার পছন্দ হলো না? কালার চেঞ্জ করে দেব?
+uncle | chat | Didi, apni ektu bojhan oke! Road oi dike, romance-o oi dike! | দিদি, আপনি একটু বোঝান ওকে! রোড ওই দিকে, রোমান্সও ওই দিকে!
+uncle | anger | Prem korchen koren, kintu ghaash-er opor noy! | প্রেম করছেন করেন, কিন্তু ঘাসের ওপর নয়!
+uncle | anger | Girlfriend-ke impress korchen? Ghaash impressed noy, ami-o noy! | গার্লফ্রেন্ডকে ইমপ্রেস করছেন? ঘাস ইমপ্রেসড নয়, আমিও নয়!
+folkm | anger | Dekhe chalan, dada! | দেখে চালান, দাদা!
+folkm | anger | Ei! Chokh kothay? | এই! চোখ কোথায়?
+folkm | anger | Amar notun paint! | আমার নতুন পেইন্ট!
+folkm | anger | Insurance ache to? | ইনশিওরেন্স আছে তো?
+folkm | anger | Uff, Ronin-wala! | উফ, রনিনওয়ালা!
+folkm | anger | Horn dilam, shunlen na? | হর্ন দিলাম, শুনলেন না?
+folkm | anger | Aaste, aaste! | আস্তে, আস্তে!
+folkm | surprise | Ei ei ei! | এই এই এই!
+folkm | fear | Baba go! | বাবা গো!
+folkm | surprise | Arre dada! | আরে দাদা!
+folkm | anger | Aaste! | আস্তে!
+folkm | fear | Ore baba re! | ওরে বাবা রে!
+folkm | anger | Uff! | উফ!
+folkm | happy | Phuchka khabi? | ফুচকা খাবি?
+folkm | chat | Ki gorom… na na, thanda! | কী গরম… না না, ঠান্ডা!
+folkm | happy | Aaj match ache. | আজ ম্যাচ আছে।
+folkm | sad | Bus ta gelo… | বাসটা গেল…
+folkm | chat | Cha? | চা খাবে?
+folkm | happy | Ki khobor? | কী খবর?
+folkm | chat | Shondhe hoye gelo. | সন্ধে হয়ে গেল।
+folkm | chat | Metro kobe hobe? | মেট্রো কবে হবে?
+folkf | surprise | Ei ei ei! | এই এই এই!
+folkf | fear | Baba go! | বাবা গো!
+folkf | surprise | Arre dada! | আরে দাদা!
+folkf | anger | Aaste! | আস্তে!
+folkf | fear | Ore baba re! | ওরে বাবা রে!
+folkf | anger | Uff! | উফ!
+folkf | happy | Phuchka khabi? | ফুচকা খাবি?
+folkf | chat | Ki gorom… na na, thanda! | কী গরম… না না, ঠান্ডা!
+folkf | happy | Aaj match ache. | আজ ম্যাচ আছে।
+folkf | sad | Bus ta gelo… | বাসটা গেল…
+folkf | chat | Cha? | চা খাবে?
+folkf | happy | Ki khobor? | কী খবর?
+folkf | chat | Shondhe hoye gelo. | সন্ধে হয়ে গেল।
+folkf | chat | Metro kobe hobe? | মেট্রো কবে হবে?
