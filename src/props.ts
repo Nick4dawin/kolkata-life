@@ -76,6 +76,6 @@ export const dog = (i: number) => { const q = [['#c98d55', '#8d5a34', '#f3e2c8']
 export const kalu = () => critter('dog', '#37313f', '#28232f', '#4d4656');
 
 // ---------------- little things ----------------
-export const bhar = () => new Kit().cyl(.036, .026, .072, '#b8623c', [0, .036, 0]).cyl(.032, .032, .004, '#8a4f2c', [0, .068, 0]).mesh(.0025);
+export const bhar = () => { const k = new Kit(), wall = new THREE.LatheGeometry([[0, 0], [.024, 0], [.026, .004], [.031, .036], [.0355, .066], [.0375, .070], [.0365, .074], [.0335, .074], [.032, .060], [.031, .058]].map(p => new THREE.Vector2(...p as [number, number])), 20); return k.add(wall, '#c26a42').cyl(.0325, .0325, .003, '#d9a066', [0, .0625, 0], [0, 0, 0], 20).cyl(.0275, .0275, .003, '#e6b67c', [.002, .0632, .001], [0, 0, 0], 20).mesh(.0022); };
 export const biscuit = () => new Kit().cyl(.032, .032, .009, '#e8b86a', [0, 0, 0], [Math.PI / 2, 0, 0]).mesh(.002);
 export const bottle = () => new Kit().cyl(.032, .032, .15, '#7a4a22', [0, .075, 0]).cyl(.012, .031, .05, '#7a4a22', [0, .175, 0]).cyl(.012, .012, .045, '#7a4a22', [0, .22, 0]).cyl(.0335, .0335, .07, '#f3dfae', [0, .08, 0]).mesh(.003);
