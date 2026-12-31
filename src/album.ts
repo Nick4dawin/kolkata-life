@@ -1,4 +1,4 @@
-import { later } from './clock';
+import { tapped } from './touch'; import { later } from './clock';
 import type { createScene } from './scene';
 import { LAST, NOTES } from './notes';
 /** The photo album: the game photographs itself at the good moments. Nothing leaves the browser it was played in. */
@@ -35,5 +35,5 @@ export class Album {
     const paint = () => { b.innerHTML = `<header><h2>Bebez and Motkesh, so far</h2><p>${this.count} of ${PHOTOS.length} photos, ${this.notes.length} of ${NOTES.length} notes</p><button class="x">Close</button></header><div class="pics"></div><h3>Notes you found</h3><div class="slips"></div><button class="wipe">Start a fresh album</button>`; const g = b.querySelector('.pics')!, s = b.querySelector('.slips')!;
       PHOTOS.forEach((p, i) => { const src = this.pics[p.id], c = document.createElement(src ? 'button' : 'div'); c.className = 'pol' + (src ? '' : ' no'); c.style.setProperty('--t', tilt(i) + 'deg'); c.innerHTML = src ? '<img alt=""><p></p>' : '<div>?</div><p></p>'; c.querySelector('p')!.textContent = src ? p.cap : p.hint; if (src) { c.querySelector('img')!.src = src; c.onclick = () => { const z = el('zoom', b, '<figure><img alt=""><p></p></figure>'); z.querySelector('img')!.src = src; z.querySelector('p')!.textContent = p.cap; z.onclick = () => z.remove(); }; } g.appendChild(c); });
       [...NOTES, { id: 'last', ...LAST }].forEach((n, i) => { const ok = n.id === 'last' ? this.notes.length === NOTES.length : this.has(n.id), c = document.createElement(ok ? 'button' : 'div'); c.className = 'slip' + (ok ? '' : ' no'); c.style.setProperty('--t', tilt(i + 3) * .5 + 'deg'); c.textContent = ok ? n.t : n.hint; if (ok) c.onclick = () => void this.read(n.t, n.id === 'last' ? 'The last one' : `Note ${i + 1}`, n.id === 'last'); s.appendChild(c); });
-      (b.querySelector('.x') as HTMLElement).onclick = end; const w = b.querySelector('.wipe') as HTMLElement; w.onclick = () => { if (!sure) { sure = true; w.textContent = 'Empty all photos and notes? Click again to be sure'; return; } sure = false; this.pics = {}; this.notes = []; this.save(); paint(); }; }; paint(); (b.querySelector('.x') as HTMLElement).focus(); }); }
+      (b.querySelector('.x') as HTMLElement).onclick = end; const w = b.querySelector('.wipe') as HTMLElement; w.onclick = () => { if (!sure) { sure = true; w.textContent = tapped('Empty all photos and notes? Click again to be sure'); return; } sure = false; this.pics = {}; this.notes = []; this.save(); paint(); }; }; paint(); (b.querySelector('.x') as HTMLElement).focus(); }); }
 }
