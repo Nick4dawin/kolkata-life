@@ -1,6 +1,6 @@
 # Rong Side Romance
 
-A small 3D story game for the browser, set in New Town, Kolkata. Best on a laptop, with headphones.
+A small 3D story game for the browser, set in New Town, Kolkata. It plays on a laptop with a keyboard, or on a phone held sideways. Headphones help.
 
 **Play:** https://nick4dawin.github.io/kolkata-life/
 
@@ -10,6 +10,8 @@ A small 3D story game for the browser, set in New Town, Kolkata. Best on a lapto
 npm install
 npm run dev
 ```
+
+Add `?touch` to the address to try the phone controls with a mouse, or `?low` for the lighter graphics that phones get.
 
 ## Deploy
 
