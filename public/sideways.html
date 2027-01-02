@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>Rong Side Romance</title><link rel="icon" href="data:,">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#1d1233"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#1d1233;touch-action:none;overscroll-behavior:none}
+body{position:fixed;inset:0}
+iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#1d1233}
+#safe{position:fixed;visibility:hidden;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+</style>
+</head>
+<body>
+<div id="safe"></div>
+<script>
+// The game, lying on its side in a phone that is held upright. For phones that cannot be told to turn: an iPhone never lets a page do that.
+// Turn the phone for real and the picture simply straightens up; the game goes on.
+var f = document.createElement('iframe'), safe = document.getElementById('safe');
+f.allow = 'autoplay'; f.title = 'Rong Side Romance'; f.src = './' + location.search;
+function fit() {
+  var w = innerWidth, h = innerHeight, s = getComputedStyle(safe), t = parseFloat(s.paddingTop) || 0, r = parseFloat(s.paddingRight) || 0, b = parseFloat(s.paddingBottom) || 0, l = parseFloat(s.paddingLeft) || 0;
+  if (h > w) { f.style.width = h - t - b + 'px'; f.style.height = w + 'px'; f.style.transform = 'translate(' + w + 'px,' + t + 'px) rotate(90deg)'; }
+  else { f.style.width = w - l - r + 'px'; f.style.height = h + 'px'; f.style.transform = 'translate(' + l + 'px,0)'; }
+}
+fit(); document.body.appendChild(f);
+addEventListener('resize', fit); addEventListener('orientationchange', function () { fit(); setTimeout(fit, 350); }); if (window.visualViewport) visualViewport.addEventListener('resize', fit);
+document.addEventListener('gesturestart', function (e) { e.preventDefault(); }); document.addEventListener('touchmove', function (e) { e.preventDefault(); }, { passive: false });
+</script>
+</body>
+</html>

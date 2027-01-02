@@ -7,6 +7,7 @@ test-results/
 private/
 # local only: exact map coordinates and raw map downloads, editor and assistant files
 tools/build-world.mjs
+tools/build-explore.mjs
 data/
 .claude/
 skills-lock.json

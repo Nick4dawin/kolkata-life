@@ -54,6 +54,12 @@ export class Break {
     const { c } = this, { rd } = c; this.stopping = false; this.off = true; this.ready = false; this.riders = [c.he, c.she].filter(p => p.root.parent === c.bike.root); c.blink(); this.park(); c.poseBike(); c.area.life.ghost(rd.x, rd.z, 6); const out = rd.yaw + Math.PI / 2, [mx, mz] = this.at(.35, .95), [ox, oz] = this.at(-.65, .95); for (const p of this.riders) { c.put(p, p === this.me ? mx : ox, p === this.me ? mz : oz, out); p.setMood('soft'); } Object.assign(c.foot, { x: mx, z: mz, yaw: out, v: 0 }); Object.assign(this.mate, { x: ox, z: oz, yaw: out }); c.camYaw = out; if (this.other) this.follow();
     this.saved = this.swap('Get back on the bike', { p: [rd.x, rd.z], r: -1, y: 1.9, go() { } }); c.setMode('foot'); c.snd.click();
   }
+  /** Explore starts with the bike already parked at the kerb. */
+  arrive() { this.down(); }
+  /** A new destination, or none. On foot it waits until you are back on the bike. */
+  plan(t: string, g: Goal | null) { if (this.off && this.saved) this.saved = { t, g }; else this.swap(t, g); }
+  /** Forget that the bike is parked, for when everything starts afresh somewhere else. */
+  forget() { for (const p of this.riders) this.c.pose(p, null); this.off = this.stopping = false; this.saved = null; this.riders = []; }
   private async up() {
     const { c } = this; if (this.rules.busy) return; this.rules.busy = true; c.ui.prompt(''); c.blink(); await c.wait(140); for (const p of this.riders) { c.pose(p, null); c.mount(p, true); } this.off = false; const s = this.saved!; this.saved = null; this.swap(s.t, s.g); c.poseBike(); c.snd.click(); this.rules.busy = false; c.setMode('bike');
   }

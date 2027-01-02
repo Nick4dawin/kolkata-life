@@ -35,6 +35,8 @@ export const inkMat = (w: number, c: string) => { const m = new THREE.MeshBasicM
 const cache = new Map<string, THREE.Material>();
 const hull = (g: THREE.BufferGeometry) => { const c = new THREE.BufferGeometry(); c.setAttribute('position', g.attributes.position.clone()); if (g.index) c.setIndex(g.index.clone()); const m = mergeVertices(c, 1e-4); m.computeVertexNormals(); return m; };
 export function ink(root: THREE.Object3D, w = .009, c = '#1a1026') { const k = w + c, m = cache.get(k) ?? cache.set(k, inkMat(w, c)).get(k)!; const l: THREE.Mesh[] = []; root.traverse(o => { if (o instanceof THREE.Mesh && !(o instanceof THREE.InstancedMesh) && !o.userData.noInk) l.push(o); }); for (const o of l) { const q = o.userData.ink as number | undefined, h = new THREE.Mesh(hull(o.geometry), q ? cache.get(q + c) ?? cache.set(q + c, inkMat(q, c)).get(q + c)! : m); h.userData.noInk = true; o.add(h); } return root; }
+/** Take a person or an animal away for good: the texture that holds its bones goes too. */
+export const gone = (o: THREE.Object3D) => { o.removeFromParent(); o.traverse(q => { if (q instanceof THREE.SkinnedMesh) q.skeleton.dispose(); }); };
 /** Collapse a rigid group into one mesh per material (keeps lights, empties and noInk parts). */
 export function bake(g: THREE.Group) {
   g.updateMatrixWorld(true); const inv = g.matrixWorld.clone().invert(), by = new Map<THREE.Material, THREE.BufferGeometry[]>(), rest: [THREE.Object3D, THREE.Matrix4][] = [];

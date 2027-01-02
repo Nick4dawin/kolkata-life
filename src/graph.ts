@@ -8,9 +8,9 @@ export const turnOf = (from: Edge, to: Edge): Turn => { const d = wrap(to.yaw - 
 /** The drivable road network, one-way streets included. */
 export class Graph {
   nodes: Node[] = []; edges: Edge[] = []; private grid = new Map<string, Edge[]>();
-  constructor(d: WorldData) {
+  constructor(d: WorldData, /** Every road of the list counts, lanes and back roads too. */ every = false) {
     const m = new Map<string, Node>(), at = (x: number, z: number) => { const k = x + ',' + z; let n = m.get(k); if (!n) { n = { i: this.nodes.length, x, z, out: [], back: [] }; m.set(k, n); this.nodes.push(n); } return n; };
-    for (const r of d.roads) if (!r.u && (MAJOR.test(r.k) || /residential|living/.test(r.k))) for (let i = 0; i < r.p.length - 2; i += 2) { const a = at(r.p[i], r.p[i + 1]), b = at(r.p[i + 2], r.p[i + 3]), len = Math.hypot(b.x - a.x, b.z - a.z); if (len < .05) continue; for (const [s, e] of r.o ? [[a, b]] : [[a, b], [b, a]]) { const dx = (e.x - s.x) / len, dz = (e.z - s.z) / len, q: Edge = { a: s, b: e, r, len, dx, dz, yaw: Math.atan2(dx, dz) }; s.out.push(q); this.edges.push(q); } }
+    for (const r of d.roads) if (!r.u && !r.up && (every || MAJOR.test(r.k) || /residential|living/.test(r.k))) for (let i = 0; i < r.p.length - 2; i += 2) { const a = at(r.p[i], r.p[i + 1]), b = at(r.p[i + 2], r.p[i + 3]), len = Math.hypot(b.x - a.x, b.z - a.z); if (len < .05) continue; for (const [s, e] of r.o ? [[a, b]] : [[a, b], [b, a]]) { const dx = (e.x - s.x) / len, dz = (e.z - s.z) / len, q: Edge = { a: s, b: e, r, len, dx, dz, yaw: Math.atan2(dx, dz) }; s.out.push(q); this.edges.push(q); } }
     for (const e of this.edges) if (e.r.o) e.b.back.push({ a: e.b, b: e.a, r: e.r, len: e.len, dx: -e.dx, dz: -e.dz, yaw: Math.atan2(-e.dx, -e.dz) });
     // a one-way street cut off by the edge of the map would be a trap: let people turn back there
     for (const e of [...this.edges]) if (!e.b.out.length) { const q: Edge = { a: e.b, b: e.a, r: e.r, len: e.len, dx: -e.dx, dz: -e.dz, yaw: Math.atan2(-e.dx, -e.dz) }; e.b.out.push(q); this.edges.push(q); }

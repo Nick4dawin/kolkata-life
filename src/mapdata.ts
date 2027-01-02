@@ -1,5 +1,5 @@
-export interface Road { id: number; k: string; p: number[]; w: number; o?: 1; b?: number; u?: number; n?: string }
-export interface Bld { id: number; p: number[]; l: number; s: number; e?: 1; n?: string }
+export interface Road { id: number; k: string; p: number[]; w: number; o?: 1; b?: number; u?: number; n?: string; /** Explore: a deck overhead, never ridden. */ up?: 1; /** Explore: metres from the start of the whole road, where a tile holds only a piece. */ s?: number }
+export interface Bld { id: number; p: number[]; l: number; s: number; e?: 1; n?: string; /** Real height, style and colour, where an area says so. */ h?: number; st?: number; c?: string }
 export interface Area { id: number; k: 'water' | 'park' | 'grass'; p: number[]; n?: string }
 export interface WorldData { radius: number; roads: Road[]; buildings: Bld[]; areas: Area[]; rails: { id: number; k: string; p: number[]; b?: 1 }[]; places: Record<string, [number, number]> }
 type Seg = { r: Road; ax: number; az: number; bx: number; bz: number };
@@ -15,13 +15,14 @@ export function inPoly(p: number[], x: number, z: number) {
 /** Spatial lookups over the map: nearest road, building hits, wall push-out. */
 export class MapIndex {
   private segs = new Map<number, Seg[]>(); private blds = new Map<number, Bld[]>();
-  constructor(readonly d: WorldData) {
-    const put = <T,>(m: Map<number, T[]>, x0: number, z0: number, x1: number, z1: number, v: T) => {
-      for (let i = Math.floor(x0 / CELL); i <= Math.floor(x1 / CELL); i++) for (let j = Math.floor(z0 / CELL); j <= Math.floor(z1 / CELL); j++) { const k = key(i, j); (m.get(k) ?? m.set(k, []).get(k)!).push(v); }
-    };
-    for (const r of d.roads) if (!r.u) for (let i = 0; i < r.p.length - 2; i += 2) { const [ax, az, bx, bz] = r.p.slice(i, i + 4), h = r.w / 2 + 4; put(this.segs, Math.min(ax, bx) - h, Math.min(az, bz) - h, Math.max(ax, bx) + h, Math.max(az, bz) + h, { r, ax, az, bx, bz }); }
-    for (const b of d.buildings) { let x0 = 1e9, z0 = 1e9, x1 = -1e9, z1 = -1e9; for (let i = 0; i < b.p.length; i += 2) { x0 = Math.min(x0, b.p[i]); x1 = Math.max(x1, b.p[i]); z0 = Math.min(z0, b.p[i + 1]); z1 = Math.max(z1, b.p[i + 1]); } put(this.blds, x0 - 2, z0 - 2, x1 + 2, z1 + 2, b); }
+  constructor(readonly d: WorldData) { this.add(d.buildings, d.roads); }
+  private each(p: number[], h: number, f: (k: number) => void) { let x0 = 1e9, z0 = 1e9, x1 = -1e9, z1 = -1e9; for (let i = 0; i < p.length; i += 2) { x0 = Math.min(x0, p[i]); x1 = Math.max(x1, p[i]); z0 = Math.min(z0, p[i + 1]); z1 = Math.max(z1, p[i + 1]); } for (let i = Math.floor((x0 - h) / CELL); i <= Math.floor((x1 + h) / CELL); i++) for (let j = Math.floor((z0 - h) / CELL); j <= Math.floor((z1 + h) / CELL); j++) f(key(i, j)); }
+  /** Explore adds a tile's houses and lanes as they arrive, and takes them out again behind you. */
+  add(bs: Bld[], rs: Road[]) {
+    for (const r of rs) if (!r.u && !r.up) for (let i = 0; i < r.p.length - 2; i += 2) { const q = r.p.slice(i, i + 4), [ax, az, bx, bz] = q, s: Seg = { r, ax, az, bx, bz }; this.each(q, r.w / 2 + 4, k => { (this.segs.get(k) ?? this.segs.set(k, []).get(k)!).push(s); }); }
+    for (const b of bs) this.each(b.p, 2, k => { (this.blds.get(k) ?? this.blds.set(k, []).get(k)!).push(b); });
   }
+  drop(bs: Bld[], rs: Road[]) { const B = new Set(bs), R = new Set(rs); for (const r of rs) for (let i = 0; i < r.p.length - 2; i += 2) this.each(r.p.slice(i, i + 4), r.w / 2 + 4, k => { const l = this.segs.get(k); if (l) this.segs.set(k, l.filter(s => !R.has(s.r))); }); for (const b of bs) this.each(b.p, 2, k => { const l = this.blds.get(k); if (l) this.blds.set(k, l.filter(q => !B.has(q))); }); }
   /** Distance outside the edge of the nearest road (negative = on it). */
   road(x: number, z: number, skip = 0, filter?: (r: Road) => boolean) {
     let best = { edge: 1e9, road: null as Road | null, x: 0, z: 0, dx: 0, dz: 1 };

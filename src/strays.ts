@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { low } from './device';
+import { low } from './device'; import { gone } from './toon';
 import { cow, type Cow } from './cow';
 import { MAJOR, type MapIndex } from './mapdata';
 import { type Edge, type Graph, wrap } from './graph';
@@ -28,7 +28,7 @@ export class Strays {
   private gapTo(p: Pack, q: { e: Edge; s: number }): [number, number] { const a = this.at(p.e, p.s, 0), b = this.at(q.e, q.s, 0); return [a[0] - b[0], a[1] - b[1]]; }
   update(dt: number, t: number, f: Focus, cars: Car[], show: (x: number, z: number, r: number) => boolean, quiet: boolean) {
     const away = (x: number, z: number) => Math.hypot(x - f.x, z - f.z) > 150, fs = Math.sin(f.yaw), fc = Math.cos(f.yaw), free = this.free;
-    this.packs = this.packs.filter(p => { if (!away(p.dogs[0].x, p.dogs[0].z)) return true; for (const d of p.dogs) d.c.root.removeFromParent(); return false; }); this.cows = this.cows.filter(h => { if (!away(h.x, h.z)) return true; h.c.root.removeFromParent(); return false; });
+    this.packs = this.packs.filter(p => { if (!away(p.dogs[0].x, p.dogs[0].z)) return true; for (const d of p.dogs) gone(d.c.root); return false; }); this.cows = this.cows.filter(h => { if (!away(h.x, h.z)) return true; gone(h.c.root); return false; });
     for (const p of this.packs) {
       p.t -= dt; p.chase -= dt; p.bark -= dt; if (p.t < 0) { p.rest = !p.rest; p.t = p.rest ? rnd(9, 20) : rnd(10, 22); for (const d of p.dogs) { d.do = p.rest ? 'go' : 'go'; d.t = rnd(0, 2.2); } }
       if (!p.rest) { p.s += .75 * dt * p.dir; if (p.s > p.e.len || p.s < 0) { const sd = Math.sign(p.off) * p.dir, [e, dir] = this.next(p.e, p.dir); p.e = e; p.dir = dir; p.s = dir > 0 ? .2 : e.len - .2; p.off = sd * dir * (MAJOR.test(e.r.k) ? e.r.w / 2 + .7 : e.r.w / 2 - .55); } }
@@ -61,7 +61,7 @@ export class Strays {
   bump(x: number, z: number, r: number): { x: number; z: number; nx: number; nz: number; cow: Herd } | null { for (const h of this.cows) { const s = Math.sin(h.yaw), c = Math.cos(h.yaw); for (const o of [.5, 0, -.5]) { const dx = x - h.x - s * o, dz = z - h.z - c * o, d = Math.hypot(dx, dz), R = r + .34; if (d < R) { const nx = d > .01 ? dx / d : c, nz = d > .01 ? dz / d : -s; return { x: x + nx * (R - d), z: z + nz * (R - d), nx, nz, cow: h }; } } } return null; }
   /** Offended, but only a little. */
   moo(h: Herd, x: number, z: number) { this.call.moo(Math.hypot(h.x - x, h.z - z)); h.c.look = Math.max(-1.1, Math.min(1.1, wrap(Math.atan2(x - h.x, z - h.z) - h.yaw))); h.c.graze = 0; h.do = 'stand'; h.t = 3.5; }
-  reset() { for (const p of this.packs) for (const d of p.dogs) d.c.root.removeFromParent(); for (const h of this.cows) h.c.root.removeFromParent(); this.packs = []; this.cows = []; }
+  reset() { for (const p of this.packs) for (const d of p.dogs) gone(d.c.root); for (const h of this.cows) gone(h.c.root); this.packs = []; this.cows = []; }
 }
 // ---- cats ----
 export const roam = (x: number, z: number): Roam => ({ do: 'sit', t: rnd(2, 9), x, z, hx: x, hz: z, v: 0, shy: Math.random(), startled: false });

@@ -5,7 +5,8 @@ import type { Edge, Path } from './graph';
 import { bake } from './toon';
 import { low } from './device';
 /** Traffic lights where Kolkata really has them: the official list of signals in New Town, matched to crossings on the map. They work, and everyone but Motkesh obeys them. */
-const REAL: Record<'gate' | 'munshi', { x: number; z: number; r: number; name: string }[]> = {
+export interface Crossing { x: number; z: number; r: number; name: string }
+const REAL: Record<'gate' | 'munshi', Crossing[]> = {
   gate: [{ x: 2, z: -1, r: 36, name: 'Biswa Bangla Gate' }, { x: 822, z: 357, r: 27, name: 'Tata Medical Centre' }, { x: 1170, z: 174, r: 25, name: 'Unitech Gate' }],
   munshi: [{ x: 279, z: 559, r: 66, name: 'Akankha More' }, { x: -700, z: 385, r: 27, name: 'City Centre 2' }],
 };
@@ -14,8 +15,8 @@ const GREEN = 13, AMBER = 3, CLEAR = 1, LEG = GREEN + AMBER + CLEAR, key = (ax: 
 const SEG = [0x77, 0x24, 0x5d, 0x6d, 0x2e, 0x6b, 0x7b, 0x25, 0x7f, 0x6f]; // top, left top, right top, middle, left bottom, right bottom, bottom
 export class Signals {
   group = new THREE.Group(); stops: Stop[] = []; private by = new Map<string, Stop>(); private t = 0; private off: number[] = []; private was: string[] = []; private sets: { g: THREE.Group; x: number; z: number; lamps: THREE.InstancedMesh; digits: THREE.InstancedMesh; l: Stop[] }[] = [];
-  constructor(d: WorldData, ix: MapIndex, gate: boolean, posts: number[][]) {
-    const J = REAL[gate ? 'gate' : 'munshi'], ok = (r: Road) => !r.u && !r.b && MAJOR.test(r.k) && !/link/.test(r.k); J.forEach((c, j) => { const l: Stop[] = []; for (const r of d.roads) if (ok(r)) for (let i = 0; i < r.p.length - 2; i += 2) for (const back of r.o ? [false] : [false, true]) { const [ax, az, bx, bz] = back ? [r.p[i + 2], r.p[i + 3], r.p[i], r.p[i + 1]] : [r.p[i], r.p[i + 1], r.p[i + 2], r.p[i + 3]]; if (Math.hypot(ax - c.x, az - c.z) < c.r || Math.hypot(bx - c.x, bz - c.z) >= c.r) continue; const L = Math.hypot(bx - ax, bz - az), dx = (bx - ax) / L, dz = (bz - az) / L, fx = ax - c.x, fz = az - c.z, b = fx * dx + fz * dz, s = -b - Math.sqrt(Math.max(0, b * b - fx * fx - fz * fz + c.r * c.r)), x = ax + dx * s, z = az + dz * s; if ((c.x - x) * dx + (c.z - z) * dz < c.r * .45) continue;
+  constructor(d: WorldData, ix: MapIndex, where: 'gate' | 'munshi' | Crossing[], posts: number[][]) {
+    const J = typeof where === 'string' ? REAL[where] : where, ok = (r: Road) => !r.u && !r.up && !r.b && MAJOR.test(r.k) && !/link/.test(r.k); J.forEach((c, j) => { const l: Stop[] = []; for (const r of d.roads) if (ok(r)) for (let i = 0; i < r.p.length - 2; i += 2) for (const back of r.o ? [false] : [false, true]) { const [ax, az, bx, bz] = back ? [r.p[i + 2], r.p[i + 3], r.p[i], r.p[i + 1]] : [r.p[i], r.p[i + 1], r.p[i + 2], r.p[i + 3]]; if (Math.hypot(ax - c.x, az - c.z) < c.r || Math.hypot(bx - c.x, bz - c.z) >= c.r) continue; const L = Math.hypot(bx - ax, bz - az), dx = (bx - ax) / L, dz = (bz - az) / L, fx = ax - c.x, fz = az - c.z, b = fx * dx + fz * dz, s = -b - Math.sqrt(Math.max(0, b * b - fx * fx - fz * fz + c.r * c.r)), x = ax + dx * s, z = az + dz * s; if ((c.x - x) * dx + (c.z - z) * dz < c.r * .45) continue;
       const q: Stop = { x, z, dx, dz, w: r.w, j, ph: 0, s, post: [0, 0], side: 1 }; let found = false; for (const [side, o] of [[1, r.w / 2 + .95], [1, r.w / 2 + 1.7], [-1, r.w / 2 + .95], [1, r.w / 2 + 2.6], [-1, r.w / 2 + 1.7]]) { const px = x + dz * o * side - dx * .6, pz = z - dx * o * side - dz * .6; if (ix.road(px, pz).edge < .45 || ix.building(px, pz)) continue; q.post = [px, pz]; q.side = side; found = true; break; } if (!found || l.some(e => Math.hypot(e.post[0] - q.post[0], e.post[1] - q.post[1]) < 3)) q.side = 0; l.push(q); this.by.set(key(ax, az, bx, bz), q); }
       const main = l.slice().sort((a, b) => b.w - a.w)[0]; for (const q of l) q.ph = Math.abs(q.dx * main.dx + q.dz * main.dz) > .7 ? 0 : 1; if (!l.some(q => q.ph)) l.forEach((q, i) => { q.ph = i % 2; }); this.stops.push(...l); const shown = l.filter(q => q.side); for (const q of shown) posts.push([...q.post, .16]); if (shown.length) this.build(c.x, c.z, shown); });
   }

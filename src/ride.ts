@@ -6,7 +6,9 @@ const damp = (a: number, b: number, k: number, dt: number) => a + (b - a) * (1 -
 /** Solid things: buildings, tree trunks, lamp posts. */
 export class Solids {
   private g = new Map<string, number[][]>();
-  constructor(readonly ix: MapIndex, posts: number[][]) { for (const p of posts) { const k = `${Math.floor(p[0] / 12)},${Math.floor(p[1] / 12)}`; (this.g.get(k) ?? this.g.set(k, []).get(k)!).push(p); } }
+  constructor(readonly ix: MapIndex, posts: number[][]) { this.add(posts); }
+  add(posts: number[][]) { for (const p of posts) { const k = `${Math.floor(p[0] / 12)},${Math.floor(p[1] / 12)}`; (this.g.get(k) ?? this.g.set(k, []).get(k)!).push(p); } }
+  drop(posts: number[][]) { const P = new Set(posts); for (const k of new Set(posts.map(p => `${Math.floor(p[0] / 12)},${Math.floor(p[1] / 12)}`))) { const l = this.g.get(k)?.filter(p => !P.has(p)); l?.length ? this.g.set(k, l) : this.g.delete(k); } }
   push(x: number, z: number, r: number) { const c = this.ix.collide(x, z, r); let { ox, oz, hit } = c; const i = Math.floor(x / 12), j = Math.floor(z / 12); for (let a = i - 1; a <= i + 1; a++) for (let b = j - 1; b <= j + 1; b++) for (const p of this.g.get(`${a},${b}`) ?? []) { const dx = x + ox - p[0], dz = z + oz - p[1], d = Math.hypot(dx, dz); if (d < r + p[2]) { const k = (r + p[2] - d) / (d || 1); ox += dx * k; oz += dz * k; hit = true; } } return { ox, oz, hit }; }
   water(x: number, z: number) { return this.ix.road(x, z).edge > .5 && this.ix.d.areas.some(a => a.k === 'water' && inPoly(a.p, x, z)); }
 }

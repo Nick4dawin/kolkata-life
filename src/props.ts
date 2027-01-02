@@ -16,6 +16,8 @@ export class Kit {
   lamp(w: number, h: number, d: number, c: string, p: V3) { return this.add(new THREE.BoxGeometry(w, h, d), c, p, [0, 0, 0], [1, 1, 1], true); }
   /** Side profile (z, y) pulled across the width. */
   side(pts: [number, number][], w: number, c: string, bev = .05) { const s = new THREE.Shape(); pts.forEach(([z, y], i) => i ? s.lineTo(z, y) : s.moveTo(z, y)); s.closePath(); const g = new THREE.ExtrudeGeometry(s, { depth: w - bev * 2, bevelEnabled: true, bevelSize: bev, bevelThickness: bev, bevelSegments: 2, curveSegments: 6 }).rotateY(-Math.PI / 2).translate(w / 2 - bev, 0, 0); return this.add(g, c); }
+  /** A shape that brings its own colours. */
+  own(g: THREE.BufferGeometry, p: V3 = [0, 0, 0], ry = 0, k = 1) { const q = g.index ? g.toNonIndexed() : g.clone(); q.applyMatrix4(new THREE.Matrix4().compose(new THREE.Vector3(...p), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, ry, 0)), new THREE.Vector3(k, k, k))); this.g.push(q); return this; }
   /** The bare shapes, for merging into something bigger. */
   parts() { return { solid: this.g.length ? mergeGeometries(this.g) : null, lamp: this.l.length ? mergeGeometries(this.l) : null }; }
   mesh(w = .012) { const m = new THREE.Mesh(mergeGeometries(this.g), paint); m.castShadow = m.receiveShadow = true; if (w) ink(m, w); if (this.l.length) { const q = new THREE.Mesh(mergeGeometries(this.l), glowM); q.userData.noInk = true; m.add(q); } return m; }
