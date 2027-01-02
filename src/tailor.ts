@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { low } from './device'; import { type Folds, ss } from './cloth'; import { penMat, strokes } from './pen'; import { surface, type Row } from './shapes';
+import { low } from './device'; import { type Folds, ss } from './cloth'; import { penMat, strokes } from './pen'; import { surface, type Row } from './shapes'; import { palm } from './hands';
 /** Sleeves, trouser legs and shoes for the two leads. A sleeve is one piece of cloth from shoulder to wrist that bends with the arm. */
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), TAU = Math.PI * 2;
 /** A joint halfway between a limb and the limb it hangs from. Cloth pinned to it keeps its width when an elbow or a knee bends. */
@@ -7,7 +7,7 @@ class Halfway extends THREE.Object3D { constructor(private of: THREE.Object3D) {
 export const halfway = (limb: THREE.Object3D) => { const h = new Halfway(limb); limb.parent!.add(h); return h; };
 /** Share of a point between two bones and the joint halfway between them: t runs from 0 (all the first) to 1 (all the second). */
 const share = (t: number): [number, number, number] => [Math.max(0, 1 - 2 * t), 1 - Math.abs(2 * t - 1), Math.max(0, 2 * t - 1)];
-interface Tube { parent: THREE.Object3D; bones: THREE.Object3D[]; /** Heights from the top down. */ ys: number[]; /** A point of the cloth at angle `a`, 0 in front and positive to the outside. */ at: (a: number, y: number) => THREE.Vector3; weigh: (y: number) => number[]; s: number; R: number; folds?: Folds; mat: THREE.Material; line: string; n?: number; fine?: number }
+interface Tube { parent: THREE.Object3D; bones: THREE.Object3D[]; /** Heights from the top down. */ ys: number[]; /** A point of the cloth at angle `a`, 0 in front and positive to the outside. */ at: (a: number, y: number) => THREE.Vector3; weigh: (y: number) => number[]; s: number; R: number; folds?: Folds; mat: THREE.Material; line: string; n?: number; fine?: number; bold?: number }
 const cache = new THREE.Vector3();
 /** One seamless piece of cloth with its ink line, hung on several bones. */
 export function tube(o: Tube) {
@@ -17,7 +17,7 @@ export function tube(o: Tube) {
   const mid = Math.floor(m / 2), c0 = V(); for (let j = 0; j < n; j++) c0.add(P[mid * W + j]); c0.divideScalar(n); let d = 0; for (let j = 0; j < n; j++) d += cache.subVectors(P[mid * W + j], c0).dot(N[mid * W + j]); const flip = d < 0; if (flip) N.forEach(v => v.negate());
   const pos = new Float32Array(m * W * 3), nor = new Float32Array(m * W * 3), uv = new Float32Array(m * W * 2), si = new Uint16Array(m * W * 4), sw = new Float32Array(m * W * 4), ix: number[] = []; for (let i = 0; i < m; i++) { const y = o.ys[i], w = o.weigh(y).map((v, k) => [v, k] as const).filter(q => q[0] > 1e-4).sort((p, q) => q[0] - p[0]).slice(0, 4), sum = w.reduce((t, q) => t + q[0], 0); for (let j = 0; j <= n; j++) { const q = i * W + j, a = j / n * TAU, h = o.folds ? o.folds.h((a % TAU + TAU) % TAU, y) * .85 : 0; cache.copy(P[q]).addScaledVector(N[q], h).toArray(pos, q * 3); N[q].toArray(nor, q * 3); uv[q * 2] = a * o.R; uv[q * 2 + 1] = y; w.forEach(([v, k], e) => { si[q * 4 + e] = k; sw[q * 4 + e] = v / sum; }); if (i && j) { const A = q, B = q - 1, C = q - W - 1, D = q - W; flip ? ix.push(A, B, C, A, C, D) : ix.push(A, C, B, A, D, C); } } }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); g.setAttribute('skinIndex', new THREE.BufferAttribute(si, 4)); g.setAttribute('skinWeight', new THREE.BufferAttribute(sw, 4)); g.setIndex(ix);
-  const col = new THREE.Color(o.line), f = o.fine ?? .0026; const ink = new THREE.SkinnedMesh(strokes(g, i => { const h = o.folds ? o.folds.h(uv[i * 2] / o.R % TAU, uv[i * 2 + 1]) : 0; return { fine: f * (h < 0 ? 1.25 : .55), bold: .0074, color: col }; }), penMat()), mesh = new THREE.SkinnedMesh(g, o.mat); for (const b of o.bones) { let t: THREE.Object3D = b; while (t.parent) t = t.parent; t.updateMatrixWorld(true); } const sk = new THREE.Skeleton(o.bones as THREE.Bone[]);
+  const col = new THREE.Color(o.line), f = o.fine ?? .0026; const ink = new THREE.SkinnedMesh(strokes(g, i => { const h = o.folds ? o.folds.h(uv[i * 2] / o.R % TAU, uv[i * 2 + 1]) : 0; return { fine: f * (h < 0 ? 1.25 : .55), bold: o.bold ?? .0074, color: col }; }), penMat()), mesh = new THREE.SkinnedMesh(g, o.mat); for (const b of o.bones) { let t: THREE.Object3D = b; while (t.parent) t = t.parent; t.updateMatrixWorld(true); } const sk = new THREE.Skeleton(o.bones as THREE.Bone[]);
   mesh.castShadow = mesh.receiveShadow = true; ink.userData.noInk = ink.userData.pen = mesh.userData.noInk = true; for (const q of [mesh, ink]) { o.parent.add(q); q.updateMatrixWorld(true); q.bind(sk); q.frustumCulled = false; } return mesh;
 }
 /** Smooth value along points [height, value], given from the top down. */
@@ -29,6 +29,11 @@ export function sleeve(l: Limb, r: [number, number][], R: number, mat: THREE.Mat
   const c = l.up.position, f = along(r.map(([d, v]) => [-d, v])), r0 = r[0][1], end = r[r.length - 1][0], ye = c.y - l.a, cap = 7, h = halfway(l.lo);
   const ys = [...Array.from({ length: cap }, (_, i) => c.y + r0 * .80 * Math.cos((i + .15) / cap * Math.PI / 2)), ...steps(c.y, c.y - end, rows)];
   return tube({ parent: l.up.parent!, bones: [l.up, h, l.lo], ys, s: l.s, R, folds, mat, line, at: (a, y) => { const d = c.y - y, q = d < 0 ? r0 * Math.sqrt(Math.max(0, 1 - (d / (r0 * .80)) ** 2)) : f(-d) + bulge(d); return V(c.x + l.s * Math.sin(a) * q, y, Math.cos(a) * q); }, weigh: y => share(ss(ye - y, -.050, .050)) });
+}
+/** Forearm, wrist and palm: one skin over three bones, that bends where a wrist bends. */
+export function wristed(l: Limb & { hand: THREE.Group; wrist: THREE.Object3D }, mat: THREE.Material, k: number, slim: number, bare: boolean) {
+  const c = l.up.position, y0 = c.y - l.a - l.b, P = palm(l.s, slim, k, bare), v = V(), of = new Map(P.ys.map(y => [y0 + y, y]));
+  return tube({ parent: l.up.parent!, bones: [l.lo, l.wrist, l.hand], ys: P.ys.map(y => y0 + y), s: l.s, R: .024, mat, line: '#5a2430', n: low ? 16 : 26, fine: .0024, bold: .0042, at: (a, y) => v.copy(P.at(a, of.get(y)!)).add(V(c.x, y0, 0)).clone(), weigh: y => share(ss(y0 - y, -.026 * k, .024 * k)) });
 }
 /** One leg of a pair of trousers with its half of the seat. `waist` is the body at the hips, `r` the radius at each distance below the hip joint. */
 export function trouser(l: Limb, waist: Row[], r: [number, number][], R: number, mat: THREE.Material, line: string, folds: Folds | undefined, hem: number, rows = low ? 46 : 92) {

@@ -18,11 +18,22 @@ export class Touch {
   /** Let go of everything, for when the game stops under your thumbs. */
   drop() { this.x = this.y = this.gas = this.brake = 0; if (this.knob) this.knob.style.transform = ''; this.root?.querySelectorAll('.on').forEach(e => e.classList.remove('on')); }
 }
-/** Full screen and sideways, where the phone allows it. Must run inside a tap. */
-export const wide = () => { if (!touch) return; const d = document.documentElement as HTMLElement & { webkitRequestFullscreen?: () => void }, lock = () => (screen.orientation as ScreenOrientation & { lock?: (o: string) => Promise<void> })?.lock?.('landscape').catch(() => { }); try { if (document.fullscreenElement) { void lock(); return; } const f = d.requestFullscreen?.({ navigationUI: 'hide' }); f ? void f.then(lock, () => { }) : d.webkitRequestFullscreen?.(); } catch { /* not allowed here: the game still fits the window */ } };
+type Wide = HTMLElement & { webkitRequestFullscreen?: () => void }; const turnable = screen.orientation as (ScreenOrientation & { lock?: (o: string) => Promise<void> }) | undefined, root = document.documentElement as Wide;
+/** Can this browser fill the screen at all? An iPhone's cannot, unless the game sits on the home screen. */
+export const canWide = touch && !!(root.requestFullscreen || root.webkitRequestFullscreen), isWide = () => !!document.fullscreenElement || matchMedia('(display-mode:fullscreen),(display-mode:standalone)').matches;
+/** Fill the screen and hold it sideways, even when the phone's own auto-rotate is off. Resolves to false if the browser says no. */
+let asking: Promise<boolean> | null = null;
+/** Fill the screen, lying down. One request at a time: a tap only pays for one. */
+export const wide = () => asking ??= fill().finally(() => { asking = null; });
+const fill = async (): Promise<boolean> => { if (!touch) return false; const lock = async () => { try { await turnable?.lock?.('landscape'); } catch { /* some browsers only turn with the phone */ } }; try { if (!document.fullscreenElement) { if (root.requestFullscreen) await root.requestFullscreen({ navigationUI: 'hide' }); else root.webkitRequestFullscreen?.(); } await lock(); return isWide(); } catch { return false; } };
 /** Cover the game while the phone is upright. `still` stops and restarts the world. */
 export function upright(still: (on: boolean) => void) {
-  if (!touch) return; const e = el('div', 'turn-phone', document.body, '<svg viewBox="0 0 200 200" aria-hidden="true"><path class="arc" d="M36 58a76 76 0 0 1 122-24M158 0v35h-35"/><g class="ph"><rect x="66" y="40" width="68" height="124" rx="12"/><path d="M92 152h16"/></g></svg><h2>Turn your phone sideways</h2><p>The road doesn’t fit this way up.</p>'); const q = matchMedia('(orientation:portrait)'), set = () => { e.hidden = !q.matches; still(q.matches); }; for (const t of ['pointerdown', 'pointerup', 'click'] as const) e.addEventListener(t, v => { v.stopPropagation(); if (t === 'click') wide(); }); q.addEventListener('change', set); set();
+  if (!touch) return; const e = el('div', 'turn-phone', document.body, '<svg viewBox="0 0 200 200" aria-hidden="true"><path class="arc" d="M36 58a76 76 0 0 1 122-24M158 0v35h-35"/><g class="ph"><rect x="66" y="40" width="68" height="124" rx="12"/><path d="M92 152h16"/></g></svg><h2>Turn your phone sideways</h2><p>The road doesn’t fit this way up.</p>' + (canWide ? '<button>Open full screen</button><small>Auto-rotate is off? This button turns the game for you.</small>' : '<small>Nothing happens? Your phone’s rotation lock is on. Turn it off in Control Centre.</small>')); const q = matchMedia('(orientation:portrait)'), set = () => { e.hidden = !q.matches; still(q.matches); }; for (const t of ['pointerdown', 'pointerup', 'click'] as const) e.addEventListener(t, v => v.stopPropagation()); e.querySelector('button')?.addEventListener('click', () => void wide());
+  // turning the phone opens the full screen by itself. Where the browser wants a tap for that, the very next tap does it
+  let armed = false; addEventListener('pointerup', () => { if (armed && !q.matches) { armed = false; if (!isWide()) void wide(); } }, true);
+  // (it has to be asked for inside the event itself: a moment later the browser no longer counts it as your doing)
+  const turned = (side: boolean) => { if (!side || isWide() || !canWide) return; void wide().then(ok => { if (!ok) armed = true; }); }; turnable?.addEventListener ? turnable.addEventListener('change', () => turned(turnable.type.startsWith('landscape'))) : q.addEventListener('change', () => turned(!q.matches)); if (!q.matches) armed = canWide && !isWide();
+  q.addEventListener('change', set); set();
 }
 /** Key names mean nothing on a phone. */
 export const tapped = (t: string) => touch ? t.replace(/^Press F to ride, E to/, 'Tap to').replace(/\bPress [EF] to\b/, 'Tap to').replace(/\bHold E to\b/, 'Hold to').replace(/\bTap Space to\b/, 'Tap to').replace(/^Click them before they click you$/, 'Tap them before they tap you').replace(/\bClick again\b/, 'Tap again') : t;
