@@ -5,7 +5,7 @@ Usage: python tools/voice-clone.py sagnik|raina [--keys a,b] [--again] [--takes 
 import json, os, re, sys, time, zlib; import numpy as np, onnxruntime as ort, soundfile as sf, sherpa_onnx as so; from tokenizers import Tokenizer
 sys.path.insert(0,'tools'); sys.stdout.reconfigure(encoding='utf8'); import voices as v
 D='private/voice-model/chatterbox/'; O='private/my-voice/'; who=sys.argv[1]
-CLIP={'sagnik':('ref-calm.wav',1.,(90,165)),'raina':('her-mix.wav,her-lively.wav',1.,(200,320))}[who]; opts=lambda k,d: sys.argv[sys.argv.index(k)+1] if k in sys.argv else d; CLIP=(opts('--clip',CLIP[0]),*CLIP[1:]); OUT=opts('--out',O)
+CLIP={'sagnik':('ref-calm.wav',1.,(90,165)),'raina':('her-n5.wav,accent-english.wav',1.,(200,320))}[who]; opts=lambda k,d: sys.argv[sys.argv.index(k)+1] if k in sys.argv else d; CLIP=(opts('--clip',CLIP[0]),*CLIP[1:]); OUT=opts('--out',O)
 # how to read names and Bengali words with English letters
 SAY=dict(p.split('=') for p in "motkesh=Moat-kaysh bebez=bay-bez raina=Rye-na sagnik=Shagnik kaku=kaakoo jethu=jaythoo cha=chaa kalu=Kaaloo amore=Amoray biswa=Bishwo bangla=Baangla kolkata=Kolkaata mishti=Mishtee luchi=Loochee rosogolla=Roshogolla phuchka=Foochka chanachur=Chaanachoor gur=Goor jhalmuri=Jhaalmoori payesh=Paayesh beguni=Baygoonee billi=billee".split())
 # whole lines in Bengali: the earlier Bengali recording is kept and only its voice is changed
@@ -17,13 +17,14 @@ def text(l,mood):
     t=HEAR.get(l['t'],t)
     return ('[laugh] ' if fun or l['t'] in LAUGH else '[gasp] ' if l['t'] in GASP else TAG.get(mood,'') if len(t)>18 else '')+t,plain
 # lines the model stumbles over, written the way they should sound
-HEAR={'A virgin mojito. I have self-respect.':'A virgin mo-heeto. I have self respect.','…I’m going to need a second cha.':"I'm going to need a second chaah.",'Ours now.':"It's ours, now.",'Mint. Again.':'Mint, again?','It’s how it goes now.':"It is how it goes, now.",'Crackpot.':'Crack-pot.','Crackpot?':'Crack-pot?','Hmph.':'Hmmph!','Kalu looks good.':'Kaaloo, looks good.','That’s just… humidity.':"That's just, humidity.",'…':'[sigh]'}
+HEAR={'A virgin mojito. I have self-respect.':'A virgin mo-heeto. I have self respect.','…I’m going to need a second cha.':"I'm going to need a second chaah.",'Ours now.':"It's ours, now.",'Mint. Again.':'Mint, again?','It’s how it goes now.':"It is how it goes, now.",'Crackpot.':'Crack-pot.','Crackpot?':'Crack-pot?','Hmph.':'Hmmph!','Kalu looks good.':'Kaaloo, looks good.','That’s just… humidity.':"That's just, humidity.",'I am ninety percent rain now.':"I'm ninety percent rain, right now.",'…':'[sigh]'}
 LAUGH={'You’re holding the phone upside down, aren’t you?'}
 opt=ort.SessionOptions(); opt.intra_op_num_threads=int(os.environ.get('VOICE_THREADS','10')); ses=lambda n: ort.InferenceSession(f'{D}onnx/{n}.onnx',opt,providers=['CPUExecutionProvider']); enc,emb,lm,dec=map(ses,('speech_encoder','embed_tokens','language_model_q4','conditional_decoder')); tok=Tokenizer.from_file(D+'tokenizer.json'); pk=[i.name for i in lm.get_inputs() if 'past_key_values' in i.name]
 ex=so.SpeakerEmbeddingExtractor(so.SpeakerEmbeddingExtractorConfig(model='private/voice-model/ears/who.onnx',num_threads=2)); v.ears()
 def face(a): s=ex.create_stream(); s.accept_waveform(24000,a); s.input_finished(); q=np.array(ex.compute(s)); return q/np.linalg.norm(q)
 def bend(a,p): n=int(len(a)/p); return np.interp(np.arange(n)*p,np.arange(len(a)),a).astype(np.float32) if p!=1 else a
 COLD=[enc.run(None,{'audio_values':bend(sf.read(O+c,dtype='float32')[0],CLIP[1])[None]}) for c in CLIP[0].split(',')] # a calm clip, and maybe a lively one
+if who=='raina' and len(COLD)>1: COLD=[(np.concatenate([COLD[0][0][:,:1],COLD[1][0][:,1:]],1),*COLD[0][1:])] # who speaks comes from the first clip, how it is said from the second
 def use(i): global COND,PROMPT,SP,FEAT; COND,PROMPT,SP,FEAT=COLD[i%len(COLD)]
 use(0); ME=np.load(O+{'sagnik':'me.npy','raina':'her.npy'}[who])
 def sound(q): return dec.run(None,dict(speech_tokens=np.concatenate([PROMPT,np.array([list(q)+[4299]*3],np.int64)],1),speaker_embeddings=SP,speaker_features=FEAT))[0].reshape(-1).astype(np.float32)

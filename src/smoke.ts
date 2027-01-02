@@ -38,7 +38,7 @@ export class Break {
   push(x: number, z: number): [number, number] { const { rd } = this.c; for (const o of [-.75, -.25, .25, .75]) { const dx = x - rd.x - Math.sin(rd.yaw) * o, dz = z - rd.z - Math.cos(rd.yaw) * o, d = Math.hypot(dx, dz) || .001; if (d < .5) { x += dx / d * (.5 - d); z += dz / d * (.5 - d); } } return [x, z]; }
   /** F: ask to stop, or get back on. */
   press() {
-    const { c, rules } = this; if (c.mode === 'foot' && this.off) { if (this.near() < 2.6) void this.up(); else c.ui.toast('The bike is back there.'); return; } if (c.mode !== 'bike' || rules.busy || this.stopping || this.me.root.parent !== c.bike.root) return;
+    const { c, rules } = this; if (c.mode === 'foot' && this.off) { if (this.near() < 5) void this.up(); else c.ui.toast('The bike is back there.'); return; } if (c.mode !== 'bike' || rules.busy || this.stopping || this.me.root.parent !== c.bike.root) return;
     if (rules.wet) { rules.say(c.he, this.b.smokeWet.next(), 2200); return; } this.stopping = true; if (c.who === 'raina') { rules.say(c.she, this.b.smokeAsk.next(), 2200); later(() => { if (this.stopping || this.off) rules.say(c.he, this.b.smokeOk.next(), 1900); }, 1500); } else { rules.say(c.he, this.b.smokeHe.next(), 1900); if (rules.both) later(() => { if (this.stopping || this.off) rules.say(c.she, this.b.smokeHer.next(), 2000); }, 1400); }
   }
   /** The bike is part of the picture while they lean on it. */
@@ -63,7 +63,7 @@ export class Break {
   }
   tick(dt: number) {
     const { c } = this; if (this.haze.busy || this.on.length) this.haze.tick(dt, c.time); if (this.stopping) { if (c.mode !== 'bike' || this.rules.busy) this.stopping = false; else { c.rd.v = Math.max(0, c.rd.v - 8 * dt); if (c.rd.v < .4) this.down(); } }
-    if (!this.off || c.mode !== 'foot' || this.rules.busy) return; const d = this.near(), e = c.key('KeyE'); if (!e) this.ready = true; c.ui.prompt(d < 2.6 ? 'Press F to ride, E to smoke' : d < 8 ? 'Press E to smoke' : ''); if (e && this.ready && d < 8) void this.light();
+    if (!this.off || c.mode !== 'foot' || this.rules.busy) return; const d = this.near(), e = c.key('KeyE'); if (!e) this.ready = true; c.ui.prompt(d < 5 ? 'Press F to ride, E to smoke' : d < 8 ? 'Press E to smoke' : ''); if (e && this.ready && d < 8) void this.light();
   }
   // ---- the scene ----
   private pose(p: Person, k: Stick, arm: number, turn: number) {
