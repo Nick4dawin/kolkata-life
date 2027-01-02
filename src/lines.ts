@@ -29,6 +29,7 @@ export const LINES = {
   roofMiss: ['That was a roof, navigator.', 'Navigator. The roof. We passed the roof.'], noteHer: ['Did you write this? When did you write this?', 'Sagnik. There’s a NOTE.', 'Wait, how many of these are there?', 'I’m keeping this one.'], noteHe: ['You weren’t supposed to find that one yet.', 'Oh. That. I forgot I left that there.', 'I have no idea who wrote that. Nice handwriting though.', 'Okay, don’t read it out loud.'],
   redHer: ['Motkesh. That was red.', 'Red means stop. I checked.', 'That light was RED, Sagnik!', 'You stop for cats but not for signals?'], redHe: ['That was orange. Basically orange.', 'Nobody saw that. Nobody.'],
   waitHer: ['Don’t you dare jump it.', 'I like red lights. More time.', 'Tell me something. You have till green.', 'Bet you can’t go one signal without complaining.'], waitHe: ['Longest red light in New Town.', 'Hold on tight. It’s about to go green.', 'I don’t mind this one. Take your time, signal.'],
+  bump: ['Ei! Dekhe cholo!', 'Uff! Dhakka keno?', 'Arre! Ami ki invisible?', 'Phone ta rakho, rasta dekho!', 'Kichhu hoyni, kichhu hoyni.'], bumpHe: ['Sorry, sorry! My fault.', 'Oh! Didn’t see you there. Sorry.', 'Extremely sorry. New legs.'], bumpHer: ['Oh! Sorry, sorry.', 'So sorry! I was looking at a cat.', 'Oops. You okay?'],
   cop: ['Ei dada! Signal ta ki decoration?', 'Laal mane THAMO!', 'Number note korchi kintu!'],
   ask: ['Which way, navigator?', 'Left? Right? Raina?', 'Hello? Google Maps?', 'Bolo, kon dike?'], good: ['Theek hai, navigator!', 'Look at you, reading maps.', 'Perfect, bebez.', 'Yes ma’am.'], arrive: ['We made it. Only because of you.', 'And we’re here. Five stars, navigator.'],
 };
@@ -37,6 +38,6 @@ export const WHO: Partial<Record<keyof typeof LINES, string[]>> = {
   uncle: ['uncle'], uncleBoth: ['uncle'], sorry: ['sagnik'], giggle: ['raina'], driver: ['folkm'], dodge: ['folkm', 'folkf'], chat: ['folkm', 'folkf'], ouch: ['raina'], catStop: ['raina'], catMiss: ['raina'], sulk: ['raina'], makeUp: ['raina'], forgiven: ['raina'], catHe: ['sagnik'], catSpot: ['sagnik'], catAlone: ['sagnik'], catSkip: ['sagnik'], laugh: ['sagnik'], laughR: ['raina'], wall: ['sagnik'], ask: ['sagnik'], good: ['sagnik'], arrive: ['sagnik'],
   tuneHer: ['raina'], tuneHe: ['sagnik'], tuneHerR: ['raina'], tuneHeR: ['sagnik'], skipHer: ['raina'], skipHe: ['sagnik'],
   dirLeft: ['raina'], dirRight: ['raina'], dirStraight: ['raina'], missed: ['sagnik'], perfect: ['sagnik'], drop: ['raina'], dropHe: ['sagnik'], smokeAsk: ['raina'], smokeOk: ['sagnik'], smokeHe: ['sagnik'], smokeHer: ['raina'], smokeWet: ['sagnik'], smokeEnd: ['raina'], smokeEndHe: ['sagnik'], pour: ['raina'], hutHer: ['raina'], hutMiss: ['raina'], roofMiss: ['sagnik'], soaked: ['raina'], over: ['raina'], overHe: ['sagnik'], noteHer: ['raina'], noteHe: ['sagnik'],
-  redHer: ['raina'], redHe: ['sagnik'], waitHer: ['raina'], waitHe: ['sagnik'], cop: ['folkm'],
+  redHer: ['raina'], redHe: ['sagnik'], waitHer: ['raina'], waitHe: ['sagnik'], cop: ['folkm'], bump: ['folkm', 'folkf'], bumpHe: ['sagnik'], bumpHer: ['raina'],
 };
 export const named = (cat: string) => `Her name is ${cat} now.`;

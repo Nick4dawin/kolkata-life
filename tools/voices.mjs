@@ -5,7 +5,7 @@ import { createServer } from 'vite'; import fs from 'node:fs'; import { spawnSyn
 const sv = await createServer({ server: { middlewareMode: true, hmr: false, watch: null }, logLevel: 'error', appType: 'custom' }), load = f => sv.ssrLoadModule('/src/' + f);
 const [{ TEXT }, { LINES, WHO, named }, { NOTES, LAST, RAIN, SMOKE }, { voiceKey }] = [await load('story.ts'), await load('lines.ts'), await load('notes.ts'), await load('voice.ts')];
 const out = new Map(), add = (who, t) => { if (t) out.set(voiceKey(who, t), { key: voiceKey(who, t), who, t }); }, walk = v => { if (Array.isArray(v)) v.forEach(walk); else if (v && typeof v === 'object') { if (typeof v.t === 'string' && v.who) { if (v.who !== 'note') add(v.name?.toLowerCase() ?? v.who, v.t); } else Object.values(v).forEach(walk); } };
-walk(TEXT); walk(RAIN); walk(SMOKE); add('sagnik', TEXT.fah); for (const t of TEXT.yap) for (const w of ['sagnik', 'raina']) add(w, t); for (const t of TEXT.roomies) for (const w of ['aman', 'subham']) add(w, t);
+walk(TEXT); walk(RAIN); walk(SMOKE); add('fah', TEXT.fah); for (const t of TEXT.yap) for (const w of ['sagnik', 'raina']) add(w, t); for (const t of TEXT.roomies) for (const w of ['aman', 'subham']) add(w, t);
 for (const [k, l] of Object.entries(WHO)) for (const w of l) for (const t of LINES[k]) add(w, t); for (const c of LINES.catName) add('raina', named(c)); for (const n of NOTES) add('sagnik', n.t); add('sagnik', LAST.t);
 fs.writeFileSync('private/voice-lines.json', JSON.stringify([...out.values()], null, 1)); console.log(out.size, 'spoken lines'); await sv.close();
 // the mood each line is acted in, so the face can match it

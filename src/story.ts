@@ -5,6 +5,18 @@ export const TEXT = {
   title: 'Rong Side Romance', chapter: ['Chapter 1', 'Rong side, bebez'], /** On the welcome page. When Hyderabad arrives, this follows the saved chapter. */ chapterName: 'Chapter 1: Kolkata', chapterDone: 'Chapter 1: Kolkata, complete',
   arriveSagnik: [S('I’m here! I’m standing right next to Mio Amore.', true), R('Mio Amore? I don’t see you.', true), S('Big purple sign. You can’t miss it.', true), R('Sagnik… I can see the purple sign.', true), R('It’s across the road. You’re on the other side.', true)],
   arriveRaina: [S('I’m here! I’m standing right next to Mio Amore.', true), R('Look across the road. The cream building, with the red letters.', true), S('…the one on the opposite side?', true), R('Yes, Sagnik. The other side.', true)],
+  /** The traffic police, after a red light. One `stop`, one `ask`, then you explain yourself. */
+  police: {
+    stop: [O('Police', 'Ei Ronin! Side-e esho!'), O('Police', 'Dariye, dariye! Bike side-e rakho!'), O('Police', 'Ei je hero! Ektu eidike!')],
+    ask: [O('Police', 'Laal mane ki?'), O('Police', 'Signal ta ki Durga Pujo-r lighting?'), O('Police', 'Eto tara kisher? Biriyani thanda hoye jacche?')],
+    her: [R('I told him it was red, sir.'), O('Police', 'Didi thik bolechen. Didi-r kotha shono.'), S('Yes, sir. Every day, sir.')],
+    choice: 'What do you tell him?', options: [{ h: '“It was orange.”', s: 'Confidence. Maybe.' }, { h: '“There was a cat.”', s: 'There is always a cat' }, { h: '“Sorry, sir.”', s: 'The adult option' }],
+    say: [[S('It was orange, sir. Basically orange.'), O('Police', 'Amar chokh ache, bhai. Laal chhilo. Tomato-r moto laal.'), O('Police', 'Panchsho taka. Smile please.')],
+      [S('There was a cat, sir. A very small cat.'), O('Police', 'Beral? Kothay beral?'), O('Police', 'Thik ache. Beral-er jonno ekbar maaf.')],
+      [S('Sorry, sir. My mistake.'), O('Police', 'Sotti kotha bolle. Bhalo chhele.'), O('Police', 'Ebar chhere dilam. Porer baar challan.')]],
+    bye: [O('Police', 'Jao. Aaste chalao. Helmet ta bhalo.')],
+    slip: ['e-Challan', 'Red light, jumped with style', '₹500'],
+  },
   fah: 'FAHHH!', afterFah: [S('Okay. Okay. I’m going around. Don’t move.', true)],
   meet: [S('…Hi.'), R('Hi. You found it.'), S('Eventually. Wait, before you get on. Come here a second.')],
   helmetPrompt: 'Hold E to tie her helmet', helmetPromptR: 'Hold E to let him tie it',

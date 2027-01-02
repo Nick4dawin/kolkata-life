@@ -5,6 +5,7 @@
   "thakuma": { "speaker": "Bengali (Female)", "pitch": 0.8, "speed": 0.9, "hz": [200, 300] },
   "aman":    { "speaker": "Hindi (Male)", "pitch": 1.0, "speed": 1.05, "hz": [130, 220] },
   "subham":  { "speaker": "Marathi (Male)", "pitch": 0.88, "speed": 1.05, "hz": [130, 220] },
+  "police":  { "speaker": "Bengali (Male)", "pitch": 0.84, "speed": 1.06, "hz": [115, 215] },
   "folkm":   { "speaker": ["Assamese (Male)", "Magahi (Male)", "Nepali (Male)", "Maithili (Male)"], "pitch": 0.95, "speed": 1.08, "hz": [130, 260] },
   "folkf":   { "speaker": ["Bengali (Female)", "Maithili (Female)", "English (Female)", "Magahi (Female)"], "pitch": 0.95, "speed": 1.08, "hz": [190, 330] }
 }

@@ -1,7 +1,7 @@
 import type * as THREE from 'three';
 import type { MapIndex, WorldData } from './mapdata'; import type { Graph } from './graph'; import type { Life } from './life'; import type { UI } from './ui'; import type { Sound } from './audio'; import type { Fx } from './fx'; import type { Rider } from './ride'; import type { Person } from './people'; import type { createScene } from './scene'; import type { Album } from './album'; import type { makeBike } from './bike'; import type { Radio } from './radio'; import type { Signals } from './signals';
 export type Mode = 'title' | 'bike' | 'foot' | 'scene';
-export interface Area { name: 'gate' | 'munshi'; d: WorldData; ix: MapIndex; g: Graph; life: Life; lights: Signals; group: THREE.Group; tick(x: number, z: number, all?: boolean): void }
+export interface Area { name: 'gate' | 'munshi'; d: WorldData; ix: MapIndex; g: Graph; life: Life; lights: Signals; group: THREE.Group; /** Flower beds: x, z, turn. */ hedges: number[][]; tick(x: number, z: number, all?: boolean): void }
 export interface Goal { p: [number, number]; r: number; y?: number; go: () => void }
 /** A walkable room or roof: rectangles [x0, x1, z0, z1] in its own local space, with furniture to walk round. */
 export interface Room { m: THREE.Matrix4; inv: THREE.Matrix4; y: number; yaw: number; areas: number[][]; blocks: number[][]; dist: number; walls: boolean }

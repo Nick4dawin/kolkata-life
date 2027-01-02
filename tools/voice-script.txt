@@ -404,3 +404,39 @@ raina | anger | Fine. But I get the next one. | Fine. But I get the next one.
 raina | happy | Okay, this one can stay. | Okay, this one can stay.
 raina | anger | Pick one, Motkesh. ONE. | Pick one, Motkesh. ONE.
 raina | anger | Let it at least start! | Let it at least start!
+# bumping into people, and the traffic police
+folkm | surprise | Ei! Dekhe cholo! | এই! দেখে চলো!
+folkm | surprise | Uff! Dhakka keno? | উফ! ধাক্কা কেন?
+folkm | surprise | Arre! Ami ki invisible? | আরে! আমি কি ইনভিজিবল?
+folkm | anger | Phone ta rakho, rasta dekho! | ফোনটা রাখো, রাস্তা দেখো!
+folkm | happy | Kichhu hoyni, kichhu hoyni. | কিচ্ছু হয়নি, কিচ্ছু হয়নি।
+folkf | surprise | Ei! Dekhe cholo! | এই! দেখে চলো!
+folkf | surprise | Uff! Dhakka keno? | উফ! ধাক্কা কেন?
+folkf | surprise | Arre! Ami ki invisible? | আরে! আমি কি ইনভিজিবল?
+folkf | anger | Phone ta rakho, rasta dekho! | ফোনটা রাখো, রাস্তা দেখো!
+folkf | happy | Kichhu hoyni, kichhu hoyni. | কিচ্ছু হয়নি, কিচ্ছু হয়নি।
+sagnik | surprise | Sorry, sorry! My fault. | Sorry, sorry! My fault.
+sagnik | surprise | Oh! Didn’t see you there. Sorry. | Oh! Didn’t see you there. Sorry.
+sagnik | chat | Extremely sorry. New legs. | Extremely sorry. New legs.
+raina | surprise | Oh! Sorry, sorry. | Oh! Sorry, sorry.
+raina | happy | So sorry! I was looking at a cat. | So sorry! I was looking at a cat.
+raina | surprise | Oops. You okay? | Oops. You okay?
+police | anger | Ei Ronin! Side-e esho! | এই রনিন! সাইডে এসো!
+police | anger | Dariye, dariye! Bike side-e rakho! | দাঁড়িয়ে, দাঁড়িয়ে! বাইক সাইডে রাখো!
+police | anger | Ei je hero! Ektu eidike! | এই যে হিরো! একটু এদিকে!
+police | chat | Laal mane ki? | লাল মানে কী?
+police | surprise | Signal ta ki Durga Pujo-r lighting? | সিগন্যালটা কি দুর্গা পুজোর লাইটিং?
+police | chat | Eto tara kisher? Biriyani thanda hoye jacche? | এত তাড়া কিসের? বিরিয়ানি ঠান্ডা হয়ে যাচ্ছে?
+police | happy | Didi thik bolechen. Didi-r kotha shono. | দিদি ঠিক বলেছেন। দিদির কথা শোনো।
+police | anger | Amar chokh ache, bhai. Laal chhilo. Tomato-r moto laal. | আমার চোখ আছে, ভাই। লাল ছিল। টমেটোর মতো লাল।
+police | happy | Panchsho taka. Smile please. | পাঁচশো টাকা। স্মাইল প্লিজ।
+police | surprise | Beral? Kothay beral? | বেড়াল? কোথায় বেড়াল?
+police | happy | Thik ache. Beral-er jonno ekbar maaf. | ঠিক আছে। বেড়ালের জন্য একবার মাফ।
+police | happy | Sotti kotha bolle. Bhalo chhele. | সত্যি কথা বললে। ভালো ছেলে।
+police | chat | Ebar chhere dilam. Porer baar challan. | এবার ছেড়ে দিলাম। পরের বার চালান।
+police | happy | Jao. Aaste chalao. Helmet ta bhalo. | যাও। আস্তে চালাও। হেলমেটটা ভালো।
+raina | chat | I told him it was red, sir. | I told him it was red, sir.
+sagnik | chat | Yes, sir. Every day, sir. | Yes, sir. Every day, sir.
+sagnik | chat | It was orange, sir. Basically orange. | It was orange, sir. Basically orange.
+sagnik | chat | There was a cat, sir. A very small cat. | There was a cat, sir. A very small cat.
+sagnik | sad | Sorry, sir. My mistake. | Sorry, sir. My mistake.
