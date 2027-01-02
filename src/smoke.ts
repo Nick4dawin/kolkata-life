@@ -1,7 +1,7 @@
 import { later, nextFrame } from './clock';
 import * as THREE from 'three';
 import type { Ctx, Goal } from './ctx'; import type { Rules } from './rules'; import type { Person } from './people';
-import { Bag, LINES } from './lines'; import { SMOKE } from './notes'; import { bake, ink, toon } from './toon';
+import { Bag, LINES } from './lines'; import { SMOKE } from './notes'; import { CIG } from './hands'; import { bake, ink, toon } from './toon';
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), ease = (x: number) => { const t = Math.min(1, Math.max(0, x)); return t * t * (3 - 2 * t); }, wrap = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
 export const WARNING = '<b>Statutory warning</b> Smoking is injurious to health. Smoking causes cancer.<span lang="bn">ধূমপান স্বাস্থ্যের পক্ষে ক্ষতিকর।</span>';
 /** Drifting smoke: camera-facing cards with a ragged, two-tone edge, so it still looks drawn. */
@@ -14,7 +14,7 @@ class Haze {
   get busy() { return this.ps.length > 0; } clear() { this.ps = []; this.mesh.count = 0; }
 }
 interface Stick { g: THREE.Group; ember: THREE.MeshBasicMaterial; flame: THREE.Mesh; lit: number; T: number; last: number; out: number }
-const LEN = .118, SIZE = .0060;
+const LEN = .118, SIZE = .0060, /** How much of it is behind the fingers. */ BITE = .030;
 /** The two brands: his white with a black filter, hers slim with a mint band. The filter end is at the origin. */
 function stick(mint: boolean): Stick {
   const g = new THREE.Group(), r = SIZE * (mint ? .82 : 1), cyl = (a: number, b: number, c: string, k = 1) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(r * k, r * k, b - a, 12).rotateX(Math.PI / 2), toon({ color: c, rim: .15 })); m.position.z = (a + b) / 2; g.add(m); }; if (mint) { cyl(0, .036, '#f4f1ea'); cyl(.028, .035, '#3fae86', 1.04); cyl(.036, LEN - .006, '#fbf8f2'); } else { cyl(0, .036, '#17141c'); cyl(.0345, .037, '#c9a24c', 1.04); cyl(.037, LEN - .006, '#f6f2ea'); } cyl(LEN - .006, LEN - .002, '#6d6670', .97);
@@ -67,16 +67,17 @@ export class Break {
   }
   // ---- the scene ----
   private pose(p: Person, k: Stick, arm: number, turn: number) {
-    const A = p.arms.find(a => a.s === arm)!, B = p.arms.find(a => a.s !== arm)!, she = p === this.c.she, y = p.head.position.y, W = V(), M = V(), D = V(), H = V(), q = new THREE.Quaternion(), q2 = new THREE.Quaternion(), Z = V(0, 0, 1);
+    const A = p.arms.find(a => a.s === arm)!, B = p.arms.find(a => a.s !== arm)!, she = p === this.c.she, y = p.head.position.y, M = V(), D = V(), H = V(), q = new THREE.Quaternion(), q2 = new THREE.Quaternion(), Z = V(0, 0, 1);
     this.c.pose(p, (t, dt) => { p.stand(t); k.T += dt; const c = k.T % 7.4, up = k.lit > 0 || k.flame.visible ? ease(c / .8) * (1 - ease((c - 2.1) / .8)) : 0, w = k.flame.visible ? 1 : up, draw = k.lit > .5 && c > .9 && c < 2.1, out = k.lit > .5 && c > 3.1 && c < 4.7;
       // weight back against the bike, one ankle over the other
       p.hips.position.y = p.hipY - .035; p.hips.rotation.x = -.11; p.chest.rotation.x = .05 + Math.sin(t * 1.7) * .008; p.chest.rotation.y = turn * .22; for (const l of p.legs) { const cr = l.s === arm; p.reach(l, V(cr ? -l.s * .055 : l.s * .085, -p.hipY / p.size + .10, cr ? .27 : .17), V(l.s * .1, 0, 1)); l.foot.rotation.set(.10, l.s * .14, 0); }
       p.head.rotation.set(-.05 + w * .05 - (out ? .13 : 0), turn * (out ? -.30 : .50) * (1 - w * .6), 0);
-      const rest = she ? V(arm * .155, .245, .235) : V(arm * .20, .10, .245), sip = V(arm * .072, y - .125, .185); p.reach(A, rest.lerp(sip, w), V(arm * .55, -.8, she ? -.05 : -.2)); A.hand.rotation.set(0, 0, 0); p.reach(B, she ? V(arm * .055, .115, .165) : V(-arm * .165, -.055, .125), V(-arm * .8, -.5, -.35));
-      // the cigarette rides in the fingers and meets the lips
-      p.root.updateMatrixWorld(true); A.hand.localToWorld(H.set(-arm * .004, -.074, .020)); p.head.localToWorld(M.set(arm * .006, she ? -.0705 : -.0715, she ? .094 : .098)); A.hand.getWorldQuaternion(q); p.head.getWorldQuaternion(q2); D.set(arm * -.25, -.35, 1).normalize().applyQuaternion(q); const F = W.set(arm * .16, -.14, 1).normalize().applyQuaternion(q2), m = ease((w - .55) / .4); D.lerp(F, m).normalize(); H.addScaledVector(D, -.020).lerp(M, m); k.g.position.copy(H); k.g.quaternion.setFromUnitVectors(Z, D); const tip = H.addScaledVector(D, LEN);
+      const F = V(arm * .10, -.12, 1).normalize(), toRoot = new THREE.Matrix4(); p.root.updateMatrixWorld(true); toRoot.copy(p.root.matrixWorld).invert().multiply(p.head.matrixWorld); const lip = M.set(arm * .006, she ? -.0705 : -.0715, she ? .094 : .098).applyMatrix4(toRoot), f = F.clone().transformDirection(toRoot), low = she ? V(arm * .165, y * .62 + .36, .26) : V(arm * .235, y * .50 + .38, .20), e = ease(w), sw = Math.sin(Math.min(1, w) * Math.PI) * .035;
+      const la = { at: low.lerp(lip.addScaledVector(f, BITE), e).add(V(arm * sw, 0, sw)), palm: V(-arm * .55, she ? .10 : -.05, -.80).lerp(f.clone().negate(), e), point: (she ? V(-arm * .10, .55, .80) : V(-arm * .05, -.72, .62)).lerp(V(-arm * .62, .78, .02), e), hold: 'cig' as const, pole: V(arm * .62, -.85, she ? -.05 : -.2) }; p.lay(A, la); p.lay(B, she ? { at: V(arm * .085, 1.035, .150), palm: V(-arm * .35, 0, -1), point: V(arm, .22, -.12), hold: 'drape', pole: V(-arm * .7, -1, .1) } : { at: V(-arm * .215, .86, .085), palm: V(arm, 0, -.30), point: V(arm * .06, -1, .22), hold: 'rest', pole: V(-arm * .7, -.3, -.8) });
+      // it rides between the fingers, lit end away from the palm, and its filter meets the lips
+      p.root.updateMatrixWorld(true); p.head.localToWorld(M.set(arm * .006, she ? -.0705 : -.0715, she ? .094 : .098)); p.head.getWorldQuaternion(q2); A.hand.getWorldQuaternion(q); D.set(0, 0, -1).applyQuaternion(q); A.hand.localToWorld(H.set(CIG.x * arm, CIG.y, CIG.z)).addScaledVector(D, -BITE); k.g.position.copy(H); k.g.quaternion.setFromUnitVectors(Z, D); const tip = H.addScaledVector(D, LEN);
       const glow = draw ? 1 : .32 + Math.sin(t * 7 + arm) * .05; k.ember.color.setRGB(...(k.lit > .5 ? [1.1 + 3.2 * glow, .16 + .62 * glow, .03 + .06 * glow] : [.35, .32, .34]) as [number, number, number]); if (k.flame.visible) k.flame.scale.set(1 + Math.sin(t * 31) * .12, 1 + Math.sin(t * 23) * .18, 1);
-      if (k.lit > .5 && (k.last += dt) > .075) { k.last = 0; this.haze.add(tip, V((Math.random() - .5) * .02, .17 + Math.random() * .03, (Math.random() - .5) * .02), .006, .050, 1.9, .36); }
+      if (k.lit > .5 && (e < .03 || e > .97) && (k.last += dt) > .075) { k.last = 0; this.haze.add(tip, V((Math.random() - .5) * .02, .17 + Math.random() * .03, (Math.random() - .5) * .02), .006, .050, 1.9, .36); }
       if (draw && !k.out) { k.out = 1; this.c.snd.draw(); } if (out) { if (k.out === 1) { k.out = 2; this.c.snd.sigh(); } const f = V(arm * .1, -.16, 1).normalize().applyQuaternion(q2); if (Math.random() < dt * 20) this.haze.add(M.addScaledVector(f, .02), f.multiplyScalar(.55 + Math.random() * .22).add(V((Math.random() - .5) * .07, (Math.random() - .5) * .06, (Math.random() - .5) * .07)), .016, .17, 2.4, .20); } if (c > 5) k.out = 0; });
   }
   private async light() {

@@ -7,9 +7,9 @@ const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), SKIN = .0145;
 /** Where the middle of a round thing of radius `r` sits. */
 export const inPalm = (r: number) => V(0, -.074, r + SKIN);
 /** The spot of the hand that goes exactly where it is told. */
-export const grab = (h: Hold) => h === 'bar' || h === 'cup' ? inPalm(ROUND[h]) : h === 'phone' ? V(0, -.083, .0250) : h === 'drape' ? V(0, -.072, .0165) : V(0, -.066, .0155);
+export const grab = (h: Hold, s = 1) => h === 'cig' ? V(CIG.x * s, CIG.y, CIG.z) : h === 'bar' || h === 'cup' ? inPalm(ROUND[h]) : h === 'phone' ? V(PHONE.x, PHONE.y, PHONE.z + .0052) : h === 'drape' ? V(0, -.072, .0165) : V(0, -.066, .0155);
 /** Where a cigarette sits between the first two fingers, on the side of the thumb. Its lit end points away from the palm. */
-export const CIG = V(.0212, -.1215, .003), PHONE = V(0, -.083, .0195);
+export const CIG = V(.0212, -.1215, .003), PHONE = V(0, -.0760, .0210), /** A phone lies aslant in the hand: this far from the line of the fingers towards the thumb. */ SLANT = .70;
 /** A soft tube through points, each with its own radius, rounded at the end. */
 function tube(p: THREE.Vector3[], r: number[], flat = .92, fine = 1) {
   const c = new THREE.CatmullRomCurve3(p, false, 'centripetal'), K = low ? 7 : 11, N = Math.round((p.length - 1) * (low ? 2 : 4) * fine), P: number[] = [], I: number[] = [], o = V(), T = V(), B = V(1, 0, 0), U = V(), len = c.getLengths(80), n = p.length - 1, at = p.map((_, i) => { const k = i / n * 80, a = Math.floor(k); return (len[a] + ((len[a + 1] ?? len[a]) - len[a]) * (k - a)) / len[80]; }); let rows = 0;
@@ -19,7 +19,7 @@ function tube(p: THREE.Vector3[], r: number[], flat = .92, fine = 1) {
 }
 /** The palm and the wrist in one piece: [y, half width, half depth, towards the thumb, towards the palm]. */
 function palm(s: number, slim: number) {
-  const R: number[][] = [[.060, .0225, .0180, 0, 0], [.030, .0222, .0172, 0, 0], [.008, .0228, .0166, 0, 0], [-.008, .0262, .0166, .001, .001], [-.024, .0332, .0168, .002, .001], [-.044, .0392, .0160, .0016, .0004], [-.064, .0412, .0144, .0008, 0], [-.080, .0406, .0122, .0006, .0002], [-.090, .0372, .0096, .0005, .0008], [-.096, .0290, .0056, 0, .0012]], K = low ? 14 : 24, P: number[] = [], I: number[] = [], C = new THREE.CatmullRomCurve3(R.map(q => V(q[1], q[0], q[2]))), D = new THREE.CatmullRomCurve3(R.map(q => V(q[3], q[0], q[4]))), N = low ? 12 : 22, a = V(), b = V();
+  const R: number[][] = [[.036, .0195, .0155, 0, 0], [.022, .0220, .0170, 0, 0], [.008, .0228, .0166, 0, 0], [-.008, .0262, .0166, .001, .001], [-.024, .0332, .0168, .002, .001], [-.044, .0392, .0160, .0016, .0004], [-.064, .0412, .0144, .0008, 0], [-.080, .0406, .0122, .0006, .0002], [-.090, .0372, .0096, .0005, .0008], [-.096, .0290, .0056, 0, .0012]], K = low ? 14 : 24, P: number[] = [], I: number[] = [], C = new THREE.CatmullRomCurve3(R.map(q => V(q[1], q[0], q[2]))), D = new THREE.CatmullRomCurve3(R.map(q => V(q[3], q[0], q[4]))), N = low ? 12 : 22, a = V(), b = V();
   for (let i = 0; i <= N; i++) { C.getPoint(i / N, a); D.getPoint(i / N, b); for (let j = 0; j < K; j++) { const t = j / K * 6.2832, c = Math.cos(t), n = Math.sin(t), e = .82, hollow = n > 0 && a.y < -.03 && a.y > -.078 ? -.0022 * n * (1 - Math.abs(c)) : 0; P.push(s * b.x + Math.sign(c) * Math.abs(c) ** e * a.x * slim, a.y, b.z + Math.sign(n) * Math.abs(n) ** e * a.z + hollow); if (i) { const q = i * K + j, w = i * K + (j + 1) % K; I.push(q, q - K, w, w, q - K, w - K); } } }
   const last = P.length / 3; P.push(s * b.x, a.y - .003, b.z); for (let j = 0; j < K; j++) I.push(N * K + j, N * K + (j + 1) % K, last); const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setIndex(I); g.computeVertexNormals(); return g;
 }
@@ -30,7 +30,7 @@ const BEND: Record<'rest' | 'open' | 'drape' | 'cig' | 'phone', { f: [number, nu
   open: { f: [[.03, .07, .05], [.02, .06, .05], [.03, .07, .05], [.06, .09, .06]], out: [.11, .03, -.05, -.16], thumb: [[.019, -.012, .004], [.043, -.032, .008], [.060, -.054, .010], [.071, -.074, .009]] },
   drape: { f: [[.26, .30, .18], [.28, .34, .20], [.30, .36, .22], [.32, .36, .22]], out: [.07, .02, -.03, -.10], thumb: [[.019, -.012, .005], [.042, -.032, .013], [.055, -.054, .021], [.060, -.075, .029]] },
   cig: { f: [[.10, .12, .08], [.16, .14, .08], [1.02, 1.28, .72], [1.10, 1.30, .74]], out: [.085, -.055, -.02, -.05], thumb: [[.019, -.012, .006], [.039, -.038, .020], [.034, -.064, .036], [.014, -.078, .044]] },
-  phone: { f: [[.20, .78, .70], [.22, .76, .70], [.24, .78, .70], [.34, .84, .72]], out: [.06, .01, -.04, -.10], thumb: [[.019, -.012, .006], [.042, -.028, .018], [.058, -.040, .027], [.074, -.050, .031]] },
+  phone: { f: [[.05, .07, .06], [.03, .16, 1.25], [.06, .92, 1.00], [.10, 1.28, .96]], out: [.10, .02, -.04, -.10], thumb: [[.019, -.012, .006], [.040, -.030, .015], [.0485, -.053, .0225], [.0600, -.0745, .0235]] },
 };
 /** Returns skin and nails. `k` is the size, `slim` narrows it. */
 export function handGeo(k: number, s: number, h: Hold, slim = 1): [THREE.BufferGeometry, THREE.BufferGeometry] {

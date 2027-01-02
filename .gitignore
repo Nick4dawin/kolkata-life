@@ -11,3 +11,5 @@ data/
 .claude/
 skills-lock.json
 __pycache__/
+references/
+*.zip
