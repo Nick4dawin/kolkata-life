@@ -377,3 +377,30 @@ folkf | chat | Cha? | চা খাবে?
 folkf | happy | Ki khobor? | কী খবর?
 folkf | chat | Shondhe hoye gelo. | সন্ধে হয়ে গেল।
 folkf | chat | Metro kobe hobe? | মেট্রো কবে হবে?
+sagnik | chat | Wait. One more thing before we go. | Wait. One more thing before we go.
+sagnik | happy | Better. | Better.
+sagnik | chat | Left one’s yours. Right one’s mine. | Left one’s yours. Right one’s mine.
+sagnik | happy | You can change them. I’ll only judge you a little. | You can change them. I’ll only judge you a little.
+sagnik | chat | Okay, my pick now. | Okay, my pick now.
+sagnik | chat | This road needs a different song. | This road needs a different song.
+sagnik | happy | One from me, bebez. | One from me, bebez.
+sagnik | surprise | That was the best part! | That was the best part!
+sagnik | happy | Good choice. Don’t let it go to your head. | Good choice. Don’t let it go to your head.
+sagnik | happy | Sure, bebez. It’s your radio now. | Sure, bebez. It’s your radio now.
+sagnik | sad | I was singing that. In my head. | I was singing that. In my head.
+sagnik | chat | Bebez. Let one song finish. | Bebez. Let one song finish.
+sagnik | surprise | That’s three songs in ten seconds. | That’s three songs in ten seconds.
+raina | surprise | Another helmet? | Another helmet?
+raina | happy | So now I have to like your songs? | So now I have to like your songs?
+raina | happy | …Okay. This one’s nice. | …Okay. This one’s nice.
+raina | happy | Nope. My turn. | Nope. My turn.
+raina | happy | Next. Trust me. | Next. Trust me.
+raina | surprise | Wait, I have a better one. | Wait, I have a better one.
+raina | anger | You’ve played this already. Changing it. | You’ve played this already. Changing it.
+raina | anger | This song? In MY ear? | This song? In MY ear?
+raina | anger | I was listening to that! | I was listening to that!
+raina | chat | You always pick the sad ones. | You always pick the sad ones.
+raina | anger | Fine. But I get the next one. | Fine. But I get the next one.
+raina | happy | Okay, this one can stay. | Okay, this one can stay.
+raina | anger | Pick one, Motkesh. ONE. | Pick one, Motkesh. ONE.
+raina | anger | Let it at least start! | Let it at least start!

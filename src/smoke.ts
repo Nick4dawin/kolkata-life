@@ -32,7 +32,7 @@ export class Break {
   constructor(readonly c: Ctx, readonly rules: Rules, readonly swap: (t: string, g: Goal | null) => { t: string; g: Goal | null }) { this.bar = document.createElement('div'); this.bar.className = 'reel'; this.bar.innerHTML = `<i></i><p>${WARNING}</p>`; c.ui.root.appendChild(this.bar); }
   private get me() { return this.c.who === 'raina' ? this.c.she : this.c.he; } private get other() { return this.riders.find(p => p !== this.me) ?? null; }
   /** A spot beside the bike: `a` metres towards the front wheel, `l` metres on to the verge. */
-  private at(a: number, l: number): [number, number] { const { rd } = this.c, s = Math.sin(rd.yaw), k = Math.cos(rd.yaw); l *= this.side; return [rd.x + s * a + k * l, rd.z + k * a - s * l]; }
+  at(a: number, l: number): [number, number] { const { rd } = this.c, s = Math.sin(rd.yaw), k = Math.cos(rd.yaw); l *= this.side; return [rd.x + s * a + k * l, rd.z + k * a - s * l]; }
   private clear(x: number, z: number, r = .3) { return !this.c.area.ix.building(x, z) && !this.c.rd.s.push(x, z, r).hit; }
   /** Keep walkers out of the parked bike. */
   push(x: number, z: number): [number, number] { const { rd } = this.c; for (const o of [-.75, -.25, .25, .75]) { const dx = x - rd.x - Math.sin(rd.yaw) * o, dz = z - rd.z - Math.cos(rd.yaw) * o, d = Math.hypot(dx, dz) || .001; if (d < .5) { x += dx / d * (.5 - d); z += dz / d * (.5 - d); } } return [x, z]; }
@@ -45,7 +45,7 @@ export class Break {
   get filming() { return this.on.length > 0; }
   private near() { const { rd, foot } = this.c; return Math.min(...[-.6, 0, .6].map(o => Math.hypot(foot.x - rd.x - Math.sin(rd.yaw) * o, foot.z - rd.z - Math.cos(rd.yaw) * o))); }
   /** Pull in at the kerb, somewhere with room to stand and room for a camera. */
-  private park() {
+  park() {
     const { c } = this, { rd } = c, n = c.area.g.nearest(rd.x, rd.z, rd.yaw); rd.v = 0; this.side = 1; if (!n || n.d > 14) return; const e = n.e, back = [rd.x, rd.z, rd.yaw] as const, s0 = n.t * e.len, off = e.r.w / 2 - .15; let best: { s: number; q: number } | null = null;
     for (const d of [0, 3, 6, -4, 9, -8, 12, 16, -12]) { const s = s0 + d; if (s < 3 || s > e.len - 3) continue; rd.place(e.a.x + e.dx * s + e.dz * off, e.a.z + e.dz * s - e.dx * off, e.yaw); let q = -Math.abs(d) * .03; for (const [a, l, w] of [[0, 0, 4], [.42, .62, 3], [-.52, .62, 3], [1.5, 3.1, 2], [-1.5, 2.6, 1], [0, 2.2, 2], [0, 3.2, 1]]) if (this.clear(...this.at(a, l), l ? .28 : .5)) q += w; if (!best || q > best.q) best = { s, q }; }
     if (best) rd.place(e.a.x + e.dx * best.s + e.dz * off, e.a.z + e.dz * best.s - e.dx * off, e.yaw); else rd.place(...back);
@@ -70,7 +70,7 @@ export class Break {
     const A = p.arms.find(a => a.s === arm)!, B = p.arms.find(a => a.s !== arm)!, she = p === this.c.she, y = p.head.position.y, W = V(), M = V(), D = V(), H = V(), q = new THREE.Quaternion(), q2 = new THREE.Quaternion(), Z = V(0, 0, 1);
     this.c.pose(p, (t, dt) => { p.stand(t); k.T += dt; const c = k.T % 7.4, up = k.lit > 0 || k.flame.visible ? ease(c / .8) * (1 - ease((c - 2.1) / .8)) : 0, w = k.flame.visible ? 1 : up, draw = k.lit > .5 && c > .9 && c < 2.1, out = k.lit > .5 && c > 3.1 && c < 4.7;
       // weight back against the bike, one ankle over the other
-      p.hips.position.y = p.hipY - .035; p.hips.rotation.x = -.11; p.chest.rotation.x = .05 + Math.sin(t * 1.7) * .008; p.chest.rotation.y = turn * .22; for (const l of p.legs) { const cr = l.s === arm; p.reach(l, V(cr ? -l.s * .055 : l.s * .085, -p.hipY + .10, cr ? .27 : .17), V(l.s * .1, 0, 1)); l.foot.rotation.set(.10, l.s * .14, 0); }
+      p.hips.position.y = p.hipY - .035; p.hips.rotation.x = -.11; p.chest.rotation.x = .05 + Math.sin(t * 1.7) * .008; p.chest.rotation.y = turn * .22; for (const l of p.legs) { const cr = l.s === arm; p.reach(l, V(cr ? -l.s * .055 : l.s * .085, -p.hipY / p.size + .10, cr ? .27 : .17), V(l.s * .1, 0, 1)); l.foot.rotation.set(.10, l.s * .14, 0); }
       p.head.rotation.set(-.05 + w * .05 - (out ? .13 : 0), turn * (out ? -.30 : .50) * (1 - w * .6), 0);
       const rest = she ? V(arm * .155, .245, .235) : V(arm * .20, .10, .245), sip = V(arm * .072, y - .125, .185); p.reach(A, rest.lerp(sip, w), V(arm * .55, -.8, she ? -.05 : -.2)); A.hand.rotation.set(0, 0, 0); p.reach(B, she ? V(arm * .055, .115, .165) : V(-arm * .165, -.055, .125), V(-arm * .8, -.5, -.35));
       // the cigarette rides in the fingers and meets the lips

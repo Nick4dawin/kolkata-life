@@ -19,6 +19,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "world": "node tools/build-world.mjs",
-    "voices": "node tools/voices.mjs"
+    "voices": "node tools/voices.mjs",
+    "songs": "python tools/songs.py"
   }
 }

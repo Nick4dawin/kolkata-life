@@ -16,6 +16,8 @@ export const TEXT = {
   mojito: [R('You came to a coffee place… for a mojito.'), S('A virgin mojito. I have self-respect.')], fries: [R('Those are for sharing, right?'), S('They were. You’ve eaten half of them.')],
   balcony: [N('The same table, the same balcony. It was only the second day, and it already felt like theirs.')],
   // the same evening
+  /** The first ride together: one pair of earbuds, two people. */
+  buds: { before: [S('Wait. One more thing before we go.'), R('Another helmet?'), S('Better.')], give: 'Hold E to give her one', take: 'Hold E to take one', after: [S('Left one’s yours. Right one’s mine.'), R('So now I have to like your songs?'), S('You can change them. I’ll only judge you a little.')], nice: '…Okay. This one’s nice.' },
   toMunshi: 'Nobody wants to go home yet. Find Munshi for cha.', toMunshiR: 'Get him to Munshi. You have the map, so it’s on you.', munshi: ['The same evening', 'Munshi Tea'],
   stall: [S('Two cha, please. One for her, one for me.'), R('Cha? Not a coffee person?'), S('Coffee and I are not on speaking terms. Cha is family.'), R('So you brought me to meet the family. On day one.'), S('…I’m going to need a second cha.')],
   yap: ['No wait, listen', 'And THEN', 'Shut up, same!', 'Okay but imagine', 'That’s so specific', 'I have a theory', 'You did NOT', 'One more thing', 'Haan, bolo bolo', 'Arre!', 'Hold on, hold on', 'Nooo, really?', 'Wait, go back', 'I KNEW it'],

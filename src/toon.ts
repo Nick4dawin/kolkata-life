@@ -4,6 +4,8 @@ import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometr
 const ramp = (() => { const n = 128, d = new Uint8Array(n), s = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); }; for (let i = 0; i < n; i++) { const x = i / (n - 1); d[i] = 255 * (.6 * s(.5, .525, x) + .4 * s(.66, .69, x)); } const t = new THREE.DataTexture(d, n, 1, THREE.RedFormat); t.minFilter = t.magFilter = THREE.LinearFilter; t.needsUpdate = true; return t; })();
 export const rimColor = { value: new THREE.Color('#ffc9a0') };
 type P = THREE.MeshToonMaterialParameters & { roughness?: number; metalness?: number; rim?: number; shine?: number; flatShading?: boolean; skin?: boolean };
+/** Faces and hands never sink into the dark: in deep shade they keep a little of their own colour, as if lit by the sky. */
+export const FILL = 'outgoingLight=max(outgoingLight,diffuseColor.rgb*vec3(.50,.405,.445));';
 /** Warm light bleeding through skin, right where it turns into shade. */
 const BLOOD = `
 #if NUM_DIR_LIGHTS > 0
@@ -17,7 +19,7 @@ outgoingLight+=diffuseColor.rgb*directionalLights[0].color*.3183*vec3(.66,.10,.0
 /** Cel material. `rim` adds a crisp backlight edge; `shine` adds a hard cartoon highlight. */
 export function toon(p: P = {}) {
   const { roughness: _r, metalness: _m, flatShading: _f, rim = 0, shine = 0, skin = false, ...o } = p; void _r; void _m; void _f; const m = new THREE.MeshToonMaterial({ ...o, gradientMap: ramp });
-  if (rim || shine) { m.onBeforeCompile = s => { s.uniforms.rimC = rimColor; s.fragmentShader = 'uniform vec3 rimC;\n' + s.fragmentShader.replace('#include <opaque_fragment>', `${skin ? BLOOD : ''}{ vec3 V=normalize(vViewPosition); float f=1.-abs(dot(normal,V)); outgoingLight+=rimC*smoothstep(.64,.70,f)*smoothstep(-.1,.35,normal.y+normal.x*.35)*${rim.toFixed(2)}; vec3 Hh=normalize(V+normalize(vec3(-.35,.8,.45))); outgoingLight+=vec3(1.,.96,.92)*smoothstep(.955,.965,dot(normal,Hh))*${shine.toFixed(2)}; }\n#include <opaque_fragment>`); }; m.customProgramCacheKey = () => `t${rim}|${shine}|${skin}`; }
+  if (rim || shine) { m.onBeforeCompile = s => { s.uniforms.rimC = rimColor; s.fragmentShader = 'uniform vec3 rimC;\n' + s.fragmentShader.replace('#include <opaque_fragment>', `${skin ? BLOOD + FILL : ''}{ vec3 V=normalize(vViewPosition); float f=1.-abs(dot(normal,V)); outgoingLight+=rimC*smoothstep(.64,.70,f)*smoothstep(-.1,.35,normal.y+normal.x*.35)*${rim.toFixed(2)}; vec3 Hh=normalize(V+normalize(vec3(-.35,.8,.45))); outgoingLight+=vec3(1.,.96,.92)*smoothstep(.955,.965,dot(normal,Hh))*${shine.toFixed(2)}; }\n#include <opaque_fragment>`); }; m.customProgramCacheKey = () => `t${rim}|${shine}|${skin}`; }
   return m;
 }
 /** Close-up shadows for the two leads: their own small shadow map, sharp enough for a collar to shade the jacket under it. */

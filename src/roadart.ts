@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { low } from './device'; import { MAJOR, MapIndex, Road, WorldData, hash } from './mapdata'; import { toon } from './toon';
+import { low } from './device'; import { MAJOR, MapIndex, Road, WorldData, hash } from './mapdata'; import { toon } from './toon'; import { night } from './world';
 /** Everything painted, dropped or worn into the ground: crossings, arrows, tar patches, alpona, fallen petals. One sheet of pictures, one mesh per block. */
 type Box = [x: number, y: number, w: number, h: number]; const S = 1024;
 const T = { alpona: [0, 0, 512, 512], lotus: [512, 0, 512, 512], hole: [0, 512, 256, 256], patch: [256, 512, 256, 256], crack: [512, 512, 256, 256], petals: [768, 512, 256, 256], leaves: [0, 768, 256, 256], ahead: [256, 768, 128, 256], turn: [384, 768, 128, 256], dhire: [512, 768, 256, 128], slow: [512, 896, 256, 128], paint: [772, 772, 120, 120], skid: [896, 768, 128, 256], oil: [768, 896, 128, 128] } satisfies Record<string, Box>;
@@ -29,7 +29,8 @@ function sheet() {
 }
 let mat: THREE.Material | null = null;
 /** Painted straight on to the ground, before anything stands on it, so it can never flicker against the road. */
-const material = () => { if (mat) return mat; const m = toon({ map: sheet(), vertexColors: true }); m.depthTest = m.depthWrite = false; m.blending = THREE.CustomBlending; m.blendSrc = THREE.SrcAlphaFactor; m.blendDst = THREE.OneMinusSrcAlphaFactor; m.blendSrcAlpha = THREE.ZeroFactor; m.blendDstAlpha = THREE.OneFactor; return mat = m; };
+const material = () => { if (mat) return mat; const m = toon({ map: sheet(), vertexColors: true }); const was = m.onBeforeCompile; m.onBeforeCompile = (s, r) => { was.call(m, s, r); s.uniforms.uNight = night; s.fragmentShader = 'uniform float uNight;\n' + s.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n diffuseColor.rgb*=1.-.55*smoothstep(.5,1.,uNight);'); }; // under a street lamp at night white chalk would burn out
+  m.depthTest = m.depthWrite = false; m.blending = THREE.CustomBlending; m.blendSrc = THREE.SrcAlphaFactor; m.blendDst = THREE.OneMinusSrcAlphaFactor; m.blendSrcAlpha = THREE.ZeroFactor; m.blendDstAlpha = THREE.OneFactor; return mat = m; };
 const CELL = 180, WHITE = [.62, .60, .58], tint = (c: string) => new THREE.Color(c).toArray() as number[], RED = ['#ff4a22', '#ff6a2e', '#e83a2a'].map(tint), DRY = ['#c98a3a', '#a8923c', '#8f6a34', '#d8a83c'].map(tint), CHALK = [WHITE, tint('#ffe2c0'), tint('#ff9ab8'), tint('#ffd166'), tint('#9fd8ff')];
 export class RoadArt {
   private cells = new Map<string, { p: number[]; u: number[]; c: number[]; i: number[] }>(); /** Where traffic lights belong. */ signals: { x: number; z: number; yaw: number }[] = [];

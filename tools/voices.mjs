@@ -8,4 +8,6 @@ const out = new Map(), add = (who, t) => { if (t) out.set(voiceKey(who, t), { ke
 walk(TEXT); walk(RAIN); walk(SMOKE); add('sagnik', TEXT.fah); for (const t of TEXT.yap) for (const w of ['sagnik', 'raina']) add(w, t); for (const t of TEXT.roomies) for (const w of ['aman', 'subham']) add(w, t);
 for (const [k, l] of Object.entries(WHO)) for (const w of l) for (const t of LINES[k]) add(w, t); for (const c of LINES.catName) add('raina', named(c)); for (const n of NOTES) add('sagnik', n.t); add('sagnik', LAST.t);
 fs.writeFileSync('private/voice-lines.json', JSON.stringify([...out.values()], null, 1)); console.log(out.size, 'spoken lines'); await sv.close();
+// the mood each line is acted in, so the face can match it
+const moods = {}; for (const l of fs.readFileSync('tools/voice-script.txt', 'utf8').split(/\r?\n/)) { if (!l || l[0] === '#') continue; const [who, m, t] = l.split(' | '); if (m.trim() !== 'chat' && (who === 'sagnik' || who === 'raina')) moods[voiceKey(who.trim(), t.trim())] = m.trim(); } fs.mkdirSync('public/voices', { recursive: true }); fs.writeFileSync('public/voices/moods.json', JSON.stringify(moods));
 if (!process.argv.includes('--list')) process.exit(spawnSync(process.env.VOICE_PYTHON ?? 'python', ['tools/voices.py', ...process.argv.slice(2)], { stdio: 'inherit' }).status ?? 1);
