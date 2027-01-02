@@ -68,6 +68,8 @@ export function wake(p: Pattern): Body {
   const bones = p.joints.map(() => new THREE.Bone()), root = new THREE.Group(); p.joints.forEach((j, i) => { const b = bones[i], o = j.of < 0 ? [0, 0, 0] : p.joints[j.of].at; b.position.set(j.at[0] - o[0], j.at[1] - o[1], j.at[2] - o[2]); if (j.of >= 0) bones[j.of].add(b); else root.add(b); });
   const sk = new THREE.Skeleton(bones, p.inv), I = new THREE.Matrix4(), skin = new THREE.SkinnedMesh(p.geo, sewn), line = new THREE.SkinnedMesh(p.hull, bentInk(p.ink)); for (const m of [skin, line]) { m.bind(sk, I); m.boundingSphere = p.ball.clone(); root.add(m); } skin.castShadow = skin.receiveShadow = true; line.userData.noInk = true; return { root, bones, skin, line };
 }
+/** Two bones reaching for a spot in the side view: the angles of both. `bow` is which way the joint in the middle points. */
+export const reach2 = (hy: number, hz: number, ty: number, tz: number, a: number, c: number, bow: number): [number, number] => { const dy = ty - hy, dz = tz - hz, D = Math.max(Math.abs(a - c) + .002, Math.min(a + c - .001, Math.hypot(dy, dz))), f = Math.atan2(dz, -dy), k = Math.acos(Math.max(-1, Math.min(1, (a * a + D * D - c * c) / (2 * a * D)))), p = f + bow * k, ky = hy - Math.cos(p) * a, kz = hz + Math.sin(p) * a; const ny = hy + Math.cos(f) * -D, nz = hz + Math.sin(f) * D; return [p, Math.atan2(nz - kz, -(ny - ky))]; };
 // ---- shapes ----
 export interface Ring { y: number; w: number; d: number; x?: number; z?: number }
 /** Segment count that suits the device. */

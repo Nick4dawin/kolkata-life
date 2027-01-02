@@ -6,7 +6,7 @@ interface Puff { p: THREE.Vector3; v: THREE.Vector3; s: number; t: number; life:
 /** A tail pipe: where it is on the vehicle (x left, y up, z forward), how much it smokes and how dark. */
 export interface Pipe { at: [number, number, number]; much: number; dark: number }
 /** By name of vehicle. Totos are electric and a rickshaw has only legs. */
-const PIPES: Record<string, Pipe> = { taxi: { at: [-.5, .30, -2.25], much: 1.2, dark: .5 }, auto: { at: [.34, .30, -1.38], much: .9, dark: .25 }, bus: { at: [.85, .46, -4.75], much: 2.1, dark: .9 }, 'white car': { at: [-.5, .28, -1.98], much: .6, dark: .12 }, 'red car': { at: [-.5, .28, -1.98], much: .6, dark: .12 }, scooty: { at: [-.2, .34, -.9], much: .55, dark: .15 }, ronin: { at: [-.19, .41, -.92], much: .9, dark: .12 } };
+const PIPES: Record<string, Pipe> = { taxi: { at: [-.5, .30, -2.25], much: 1.2, dark: .5 }, auto: { at: [.34, .30, -1.38], much: .9, dark: .25 }, bus: { at: [.85, .46, -4.75], much: 2.1, dark: .9 }, mini: { at: [.75, .44, -3.35], much: 1.7, dark: .75 }, 'white car': { at: [-.5, .28, -1.98], much: .6, dark: .12 }, 'red car': { at: [-.5, .28, -1.98], much: .6, dark: .12 }, scooty: { at: [-.2, .34, -.9], much: .55, dark: .15 }, ronin: { at: [-.19, .41, -.92], much: .9, dark: .12 } };
 export class Exhaust {
   mesh: THREE.Mesh; private q: Puff[] = []; private a: THREE.InstancedBufferAttribute; private b: THREE.InstancedBufferAttribute; private g = new THREE.InstancedBufferGeometry(); private tint = { value: new THREE.Color() }; private due = new WeakMap<object, number>(); private was = new WeakMap<object, number>();
   constructor() {

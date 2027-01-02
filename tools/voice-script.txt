@@ -440,3 +440,32 @@ sagnik | chat | Yes, sir. Every day, sir. | Yes, sir. Every day, sir.
 sagnik | chat | It was orange, sir. Basically orange. | It was orange, sir. Basically orange.
 sagnik | chat | There was a cat, sir. A very small cat. | There was a cat, sir. A very small cat.
 sagnik | sad | Sorry, sir. My mistake. | Sorry, sir. My mistake.
+raina | chat | Shh. Slowly. Slowly… | শ্‌শ্‌। স্লোলি। স্লোলি।
+raina | happy | Hi, tiny. I’m just a tree. A friendly tree. | হাই, টাইনি। আই অ্যাম জাস্ট আ ট্রি। আ ফ্রেন্ডলি ট্রি।
+raina | chat | Nobody breathe. | নোবডি ব্রিদ।
+raina | chat | Don’t look at me. I’m not here. | ডোন্ট লুক অ্যাট মি। আই অ্যাম নট হিয়ার।
+sagnik | chat | Okay. Slowly. I do this professionally. | ওকে। স্লোলি। আই ডু দিস প্রফেশনালি।
+sagnik | chat | Easy, boss. I come in peace. | ইজি, বস। আই কাম ইন পিস।
+sagnik | chat | I’m already late, and I’m sneaking up on a cat. | আই অ্যাম অলরেডি লেট, অ্যান্ড আই অ্যাম স্নিকিং আপ অন আ ক্যাট।
+raina | sad | Nooo! Come back! | নো! কাম ব্যাক!
+raina | surprise | I moved ONE toe. | আই মুভড ওয়ান টো।
+raina | chat | He has plans, apparently. | হি হ্যাজ প্ল্যান্স, অ্যাপারেন্টলি।
+raina | sad | Okay. That hurt my feelings. | ওকে। দ্যাট হার্ট মাই ফিলিংস।
+sagnik | happy | He heard your jacket. | হি হার্ড ইয়োর জ্যাকেট।
+sagnik | chat | We’ll find another one. A slower one. | উই উইল ফাইন্ড অ্যানাদার ওয়ান। আ স্লোয়ার ওয়ান।
+sagnik | happy | Rejected. In public. By a cat. | রিজেক্টেড। ইন পাবলিক। বাই আ ক্যাট।
+sagnik | chat | Fair enough. I’d run too. | ফেয়ার এনাফ। আই উড রান টু।
+sagnik | sad | Great. Late, and rejected by a cat. | গ্রেট। লেট, অ্যান্ড রিজেক্টেড বাই আ ক্যাট।
+sagnik | chat | Okay. We never met. | ওকে। উই নেভার মেট।
+raina | chat | He got bored of us. | হি গট বোর্ড অফ আস।
+raina | chat | He has better things to do. | হি হ্যাজ বেটার থিংস টু ডু।
+raina | fear | Dogs! Faster, Motkesh, faster! | ডগস! ফাস্টার, মোটকেশ, ফাস্টার!
+raina | fear | They’re chasing US. What did you do? | দে আর চেজিং আস। হোয়াট ডিড ইউ ডু?
+raina | happy | Hi puppies! Bye puppies! | হাই পাপিস! বাই পাপিস!
+sagnik | happy | They chase every Ronin. It’s a hobby. | দে চেজ এভরি রনিন। ইটস আ হবি।
+sagnik | surprise | I live here! You know me! | আই লিভ হিয়ার! ইউ নো মি!
+sagnik | happy | Not today, boys. | নট টুডে, বয়েজ।
+raina | surprise | You hit a COW. Say sorry to her. | ইউ হিট আ কাউ। সে সরি টু হার।
+raina | anger | She was here first, Motkesh. | শি ওয়াজ হিয়ার ফার্স্ট, মোটকেশ।
+sagnik | chat | Sorry, boss. Your road. | সরি, বস। ইয়োর রোড।
+sagnik | chat | Right of way. Always the cow. | রাইট অফ ওয়ে। অলওয়েজ দ্য কাউ।
